@@ -29,7 +29,7 @@ export function ProjectsSection({ projects, githubUrl }: { projects: Project[]; 
         id="projects-title"
         eyebrow="Projects"
         title="Work you can open"
-        lead="Three live sites and this portfolio. Each case study covers the brief, the decisions and the limits."
+        lead="Three live sites and this portfolio. Each one takes a minute: what it is, what I built, what is missing."
         action={
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
             <Link

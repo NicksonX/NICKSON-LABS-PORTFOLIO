@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Selected work"
-        lead="Four builds: three live sites and this portfolio. Open one for the brief, the decisions, and what it does not do yet."
+        lead="Four builds: three live sites and this portfolio. Short case studies, in three parts."
       />
       <div className={cn(CONTAINER, "pb-24 pt-16 md:pb-32 md:pt-20")}>
         {projects.length > 0 ? (
