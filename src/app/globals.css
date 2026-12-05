@@ -1,0 +1,796 @@
+@import "tailwindcss";
+
+/*
+ * NICKSON LABS design tokens (Tailwind CSS v4 is configured here, CSS-first).
+ * Grey and silver: graphite surfaces, brushed-silver frames and controls.
+ * Premium yellow is a small accent only (status, focus, active markers).
+ */
+
+@theme inline {
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@theme {
+  /* Brand palette */
+  --color-bg: #050505;
+  --color-charcoal: #0c0c0c;
+  --color-surface: #101010;
+  --color-raised: #191919;
+  --color-raised-2: #222222;
+  --color-fg: #f5f5f5;
+  --color-fg-2: #c0c0c0;
+  /* Muted text, between the brand's medium grey and silver so small text
+     keeps 4.5:1 contrast on #101010. #777777 stays for icons and marks. */
+  --color-fg-3: #8c8c8c;
+  --color-steel: #777777;
+  --color-silver: #c0c0c0;
+  --color-silver-hi: #e4e4e4;
+  --color-line: rgb(192 192 192 / 0.12);
+  --color-line-strong: rgb(192 192 192 / 0.24);
+  --color-accent: #e5b93d;
+  --color-accent-hover: #edc75c;
+  --color-accent-ink: #050505;
+  /* Yellow used as ink (numbers, focus rings): same yellow on dark, a deeper
+     shade on light so it keeps its contrast */
+  --color-accent-strong: #e5b93d;
+  --color-danger: #e5484d;
+  --color-danger-text: #ffb3b5;
+
+  /* Type scale */
+  --text-display: 4rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-display-sm: 2.5rem;
+  --text-display-sm--line-height: 1.08;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-title: 2.5rem;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-title-sm: 1.875rem;
+  --text-title-sm--line-height: 1.15;
+  --text-title-sm--letter-spacing: -0.01em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25rem;
+
+  /* Public site display sizes: large, tight, set in one weight */
+  --text-hero: 5rem;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.04em;
+  --text-section: 4rem;
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.035em;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+
+  /* Radius: controls, cards, panels (CMS and shared parts) */
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+  /* Public site: inset page frames and the tiles inside them */
+  --radius-shell: 36px;
+  --radius-tile: 24px;
+
+  /* One easing curve for controls, a longer glide for page motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+ * Themes. Dark is the brand default; light is the same greys turned over,
+ * with the same yellow. The theme is set on <html data-theme> before first
+ * paint (see app/layout.tsx). The CMS always renders dark: its root carries
+ * data-theme="dark", which re-declares the dark values for that subtree.
+ * Materials (metal, plate, scene...) read these variables too.
+ */
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    --color-bg: #050505;
+    --color-charcoal: #0c0c0c;
+    --color-surface: #101010;
+    --color-raised: #191919;
+    --color-raised-2: #222222;
+    --color-fg: #f5f5f5;
+    --color-fg-2: #c0c0c0;
+    --color-fg-3: #8c8c8c;
+    --color-steel: #777777;
+    --color-silver: #c0c0c0;
+    --color-silver-hi: #e4e4e4;
+    --color-line: rgb(192 192 192 / 0.12);
+    --color-line-strong: rgb(192 192 192 / 0.24);
+    --color-accent-strong: #e5b93d;
+    --color-danger: #e5484d;
+    --color-danger-text: #ffb3b5;
+
+    --metal-base: #cfcfcf;
+    --metal-bg: linear-gradient(180deg, #ededed 0%, #c9c9c9 48%, #b4b4b4 100%);
+    --metal-bg-hover: linear-gradient(180deg, #fafafa 0%, #d8d8d8 48%, #c2c2c2 100%);
+    --metal-ink: #0a0a0a;
+    --metal-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(0 0 0 / 0.5);
+    --plate-base: #141414;
+    --plate-bg: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+      linear-gradient(160deg, #1d1d1d 0%, #111111 55%, #171717 100%);
+    --bezel-bg: linear-gradient(145deg, #4a4a4a 0%, #1b1b1b 34%, #2c2c2c 58%, #121212 82%, #3a3a3a 100%);
+    --bezel-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 24px 48px -24px rgb(0 0 0 / 0.9);
+    --silver-text: linear-gradient(180deg, #ffffff 0%, #ececec 50%, #bdbdbd 100%);
+    --grid-line: rgb(192 192 192 / 0.05);
+    --tick-color: rgb(192 192 192 / 0.55);
+    --scene-bg: radial-gradient(ellipse 70% 55% at 72% -8%, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.03) 45%, transparent 70%),
+      radial-gradient(ellipse 55% 45% at 8% 105%, rgb(192 192 192 / 0.06) 0%, transparent 70%),
+      linear-gradient(180deg, #121212 0%, #0b0b0b 55%, #080808 100%);
+    --ambient: rgb(255 255 255 / 0.07);
+    --window-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -32px rgb(0 0 0 / 0.95), 0 12px 24px -12px rgb(0 0 0 / 0.7);
+    --float-shadow: 0 16px 40px -20px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.04);
+    --engrave: rgb(192 192 192 / 0.28);
+    --progress: linear-gradient(90deg, #8c8c8c, #e4e4e4);
+    --spot-rgb: 255 255 255;
+    --spot-strength: 0.06;
+    --grain-opacity: 0.07;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --color-bg: #f5f5f5;
+    --color-charcoal: #ebebeb;
+    --color-surface: #fbfbfb;
+    --color-raised: #ffffff;
+    --color-raised-2: #e4e4e4;
+    --color-fg: #0c0c0c;
+    --color-fg-2: #3d3d3d;
+    --color-fg-3: #666666;
+    --color-steel: #8c8c8c;
+    --color-silver: #8c8c8c;
+    --color-silver-hi: #222222;
+    --color-line: rgb(12 12 12 / 0.1);
+    --color-line-strong: rgb(12 12 12 / 0.18);
+    --color-accent-strong: #8a6508;
+    --color-danger: #d93036;
+    --color-danger-text: #b3242a;
+
+    --metal-base: #1a1a1a;
+    --metal-bg: linear-gradient(180deg, #3a3a3a 0%, #1f1f1f 48%, #111111 100%);
+    --metal-bg-hover: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 48%, #161616 100%);
+    --metal-ink: #f5f5f5;
+    --metal-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.25);
+    --plate-base: #e9e9e9;
+    --plate-bg: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.02) 0 1px, transparent 1px 3px),
+      linear-gradient(160deg, #f2f2f2 0%, #e4e4e4 55%, #ececec 100%);
+    --bezel-bg: linear-gradient(145deg, #ffffff 0%, #d6d6d6 34%, #f0f0f0 58%, #c8c8c8 82%, #ececec 100%);
+    --bezel-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 24px 48px -24px rgb(0 0 0 / 0.35);
+    --silver-text: linear-gradient(180deg, #050505 0%, #1f1f1f 50%, #4a4a4a 100%);
+    --grid-line: rgb(12 12 12 / 0.05);
+    --tick-color: rgb(12 12 12 / 0.35);
+    --scene-bg: radial-gradient(ellipse 70% 55% at 72% -8%, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.4) 45%, transparent 70%),
+      radial-gradient(ellipse 55% 45% at 8% 105%, rgb(0 0 0 / 0.04) 0%, transparent 70%),
+      linear-gradient(180deg, #f0f0f0 0%, #ebebeb 55%, #e5e5e5 100%);
+    --ambient: rgb(255 255 255 / 0.7);
+    --window-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 40px 80px -32px rgb(0 0 0 / 0.28), 0 12px 24px -12px rgb(0 0 0 / 0.12);
+    --float-shadow: 0 16px 40px -20px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.6);
+    --engrave: rgb(12 12 12 / 0.16);
+    --progress: linear-gradient(90deg, #8c8c8c, #222222);
+    --spot-rgb: 0 0 0;
+    --spot-strength: 0.035;
+    --grain-opacity: 0.05;
+    color-scheme: light;
+  }
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 88px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+  }
+
+  ::selection {
+    background-color: var(--color-silver);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------------
+   * Materials
+   * ------------------------------------------------------------------------- */
+
+  /* Brushed silver: the primary button and other small metal parts */
+  .metal {
+    background-color: var(--metal-base);
+    background-image: var(--metal-bg);
+    color: var(--metal-ink);
+    box-shadow: var(--metal-shadow);
+  }
+  .metal:hover {
+    background-image: var(--metal-bg-hover);
+  }
+
+  /* Graphite plate with a fine horizontal brush, for frames and covers */
+  .plate {
+    background-color: var(--plate-base);
+    background-image: var(--plate-bg);
+  }
+
+  /* Machined bezel around the portrait */
+  .bezel {
+    background-image: var(--bezel-bg);
+    box-shadow: var(--bezel-shadow);
+  }
+
+  /* Silver headline: a small tone shift inside one grey, not a hue gradient.
+     (Named silver-ink because Tailwind already generates a text-silver colour
+     utility, which would override color: transparent and hide the gradient.) */
+  .silver-ink {
+    background-image: var(--silver-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Faint engineering grid, fading out from the top */
+  .grid-paper {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 20%, #000 20%, transparent 75%);
+  }
+
+  /*
+   * Signature: corner registration ticks, like the marks on a technical
+   * drawing. Used on framed media only (portrait, project media, previews).
+   */
+  .ticks {
+    position: relative;
+  }
+  .ticks::after {
+    --tick: 12px;
+    --tick-w: 1px;
+    --tick-c: var(--tick-color);
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / var(--tick) var(--tick-w) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / var(--tick-w) var(--tick) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / var(--tick) var(--tick-w) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / var(--tick-w) var(--tick) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / var(--tick) var(--tick-w) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / var(--tick-w) var(--tick) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / var(--tick) var(--tick-w) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / var(--tick-w) var(--tick) no-repeat;
+    transition: inset 300ms var(--ease-soft);
+  }
+  .ticks-tight::after {
+    --tick: 8px;
+    inset: -5px;
+  }
+  .group:hover .ticks-hover::after,
+  .group:focus-within .ticks-hover::after {
+    --tick-c: var(--color-silver-hi);
+    inset: -10px;
+  }
+
+  /* A soft band of light that crosses a metal surface */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::before {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    z-index: 2;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.10) 45%, rgb(255 255 255 / 0.18) 50%, rgb(255 255 255 / 0.10) 55%, transparent 100%);
+    transform: translateX(0) skewX(-12deg);
+    opacity: 0;
+  }
+
+  /* ---------------------------------------------------------------------------
+   * Public site frames
+   * ------------------------------------------------------------------------- */
+
+  /* Graphite scene inside an inset frame: light falling from above onto a
+     drawing grid, darkening toward the floor. Greys only. */
+  .scene {
+    background-color: var(--color-charcoal);
+    background-image: var(--scene-bg);
+  }
+
+  /* Film grain over a frame, so large dark areas read as a material */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grain > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A browser window around a real screenshot */
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-raised);
+    box-shadow: var(--window-shadow);
+  }
+
+  /* Letters drawn as an outline, like an engraving on a plate */
+  .engraved {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--engrave);
+  }
+
+  /* Endless row: the track holds the list twice and slides by half */
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  /* Soft lifted shadow for floating chrome (nav pill, dock, form card) */
+  .shadow-float {
+    box-shadow: var(--float-shadow);
+  }
+
+  /* Headline words that rise into place when their section is revealed */
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .split-word > span {
+    display: inline-block;
+  }
+
+  /* A light that follows the pointer across a card (position set in JS) */
+  [data-spotlight] {
+    background-image: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--spot-rgb) / var(--spot, 0)),
+      transparent 65%
+    );
+  }
+
+  /* The phone dock steps aside while the full menu is open */
+  html[data-menu-open] .dock {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Scroll progress, driven by the scroll position in CSS (no JS) */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 2px;
+    background-image: var(--progress);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: nl-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Rich text from the CMS */
+  .rich-text h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+  .rich-text h3:first-child {
+    margin-top: 0;
+  }
+  .rich-text p {
+    margin-bottom: 1rem;
+    color: var(--color-fg-2);
+    line-height: 1.75rem;
+  }
+  .rich-text ul {
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+    list-style: square;
+    color: var(--color-fg-2);
+  }
+  .rich-text li {
+    margin-bottom: 0.25rem;
+    line-height: 1.75rem;
+  }
+  .rich-text li::marker {
+    color: var(--color-steel);
+  }
+}
+
+@keyframes nl-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-word {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes nl-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(0) skewX(-12deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(420%) skewX(-12deg);
+  }
+}
+
+@keyframes nl-frame {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nl-shell {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-window {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 80px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nl-drift {
+  to {
+    transform: translate3d(0, -72px, 0);
+  }
+}
+
+@keyframes nl-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes nl-ambient {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 6%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-4%, 10%, 0) scale(0.95);
+  }
+}
+
+@keyframes nl-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-wordmark {
+  from {
+    transform: translate3d(0, 40%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/*
+ * Motion. All of it is skipped when the visitor prefers reduced motion, and
+ * content is visible by default if JavaScript never runs.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: one composed entrance on load */
+  .rise {
+    animation: nl-rise 700ms var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .word > span {
+    display: inline-block;
+    animation: nl-word 900ms var(--ease-soft) both;
+    animation-delay: calc(180ms + var(--w, 0) * 45ms);
+  }
+  .frame-in {
+    animation: nl-frame 1000ms var(--ease-soft) 250ms both;
+  }
+  .frame-in.sheen::before {
+    animation: nl-sheen 1600ms var(--ease-soft) 900ms both;
+  }
+
+  /* Light crosses a metal surface on hover */
+  .group:hover .sheen-hover::before,
+  .metal.sheen:hover::before {
+    animation: nl-sheen 900ms var(--ease-soft) both;
+  }
+
+  /* Navigation drops in on load */
+  .nav-in {
+    animation: nl-drop 900ms var(--ease-glide) 150ms both;
+  }
+
+  /* A slow light drifting across the hero frame */
+  .ambient {
+    background: radial-gradient(closest-side, var(--ambient), transparent);
+    animation: nl-ambient 22s ease-in-out infinite alternate;
+  }
+
+  /* Screenshots bob gently once they have risen */
+  .float {
+    animation: nl-float 6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--f, 0) * -2.4s);
+  }
+
+  /* Section titles: words rise in order when the heading is revealed */
+  .reveal-ready [data-reveal] .split-word > span {
+    transform: translateY(110%);
+    transition: transform 1000ms var(--ease-glide);
+    transition-delay: calc(120ms + var(--w, 0) * 55ms);
+  }
+  .reveal-ready [data-reveal].is-visible .split-word > span {
+    transform: none;
+  }
+
+  /* The yellow square in front of each eyebrow turns into place */
+  .reveal-ready [data-reveal] .eyebrow-mark {
+    transform: scale(0) rotate(-90deg);
+    transition: transform 700ms var(--ease-glide) 80ms;
+  }
+  .reveal-ready [data-reveal].is-visible .eyebrow-mark {
+    transform: none;
+  }
+
+  /* Rules inside staggered groups draw across after their item appears */
+  .reveal-ready [data-stagger] .rule-draw {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1100ms var(--ease-glide) 350ms;
+  }
+  .reveal-ready [data-stagger].is-visible .rule-draw {
+    transform: scaleX(1);
+  }
+
+  /* Pointer light on cards fades in and out */
+  [data-spotlight] {
+    transition: --spot 500ms var(--ease-soft);
+  }
+  [data-spotlight]:hover {
+    --spot: var(--spot-strength);
+  }
+
+  /* Inset frames settle in on load; screenshots rise into them */
+  .shell-in {
+    animation: nl-shell 1100ms var(--ease-glide) both;
+  }
+  .window-in {
+    animation: nl-window 1300ms var(--ease-glide) both;
+    animation-delay: calc(450ms + var(--i, 0) * 140ms);
+  }
+
+  /* Scroll-linked drift for hero screenshots, where the browser supports it */
+  @supports (animation-timeline: scroll()) {
+    .drift {
+      animation: nl-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    .wordmark-rise {
+      animation: nl-wordmark linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+
+  /* Endless rows of skills; hovering a row holds it still */
+  .marquee-track {
+    animation: nl-marquee var(--marquee-duration, 48s) linear infinite;
+  }
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Sections fade, rise and come into focus once as they enter the viewport */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+    transition:
+      opacity 900ms var(--ease-glide),
+      transform 1100ms var(--ease-glide),
+      filter 900ms var(--ease-glide);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Groups: children follow one another */
+  .reveal-ready [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+    transition:
+      opacity 800ms var(--ease-glide),
+      transform 1000ms var(--ease-glide),
+      filter 800ms var(--ease-glide);
+  }
+  .reveal-ready [data-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .reveal-ready [data-stagger].is-visible > :nth-child(2) { transition-delay: 70ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(3) { transition-delay: 140ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(4) { transition-delay: 210ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(5) { transition-delay: 280ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(6) { transition-delay: 350ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(7) { transition-delay: 420ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(8) { transition-delay: 490ms; }
+  .reveal-ready [data-stagger].is-visible > :nth-child(n + 9) { transition-delay: 560ms; }
+
+  /* Media opens from the bottom edge, like a shutter */
+  .reveal-ready [data-reveal="media"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1100ms var(--ease-soft);
+  }
+  .reveal-ready [data-reveal="media"].is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Eyebrow rule draws in with its heading */
+  .reveal-ready [data-reveal] .rule-draw {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 900ms var(--ease-soft) 200ms;
+  }
+  .reveal-ready [data-reveal].is-visible .rule-draw {
+    transform: scaleX(1);
+  }
+}
+
+/* Theme switch: the new theme opens as a circle from the switch (JS sets it) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@property --spot {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
