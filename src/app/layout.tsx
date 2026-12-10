@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { getSiteUrl } from "@/lib/env";
 import { getSiteContent } from "@/lib/data/public";
+import { themeScript } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -74,12 +75,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${serif.variable} ${display.variable}`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${serif.variable} ${display.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="grain min-h-dvh bg-bg font-sans text-fg antialiased">{children}</body>
     </html>
   );

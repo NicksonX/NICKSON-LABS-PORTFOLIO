@@ -219,7 +219,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
       <button
         type="button"
         onClick={() => void show()}
-        className="talk-bubble fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-[60] flex items-center gap-3 rounded-full border border-line-strong bg-[#141414]/95 py-2 pl-2 pr-4 text-left shadow-[0_20px_50px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:bottom-6 md:right-6"
+        className="talk-bubble fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-[60] flex items-center gap-3 rounded-full border border-line-strong bg-raised/95 py-2 pl-2 pr-4 text-left shadow-[0_20px_50px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:bottom-6 md:right-6"
       >
         <span aria-hidden="true" className="relative flex size-9 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f5f5f5,#9a9a9a)] font-display text-[15px] text-[#0a0a0a]">
           {first.charAt(0).toUpperCase()}
@@ -244,7 +244,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
         aria-labelledby="talk-title"
         tabIndex={-1}
         className={cn(
-          "talk-panel relative flex w-full flex-col overflow-hidden rounded-t-[28px] border border-line-strong bg-[linear-gradient(180deg,#171717_0%,#0d0d0d_100%)] shadow-[0_-20px_80px_rgb(0_0_0/0.8)] outline-none md:max-w-[440px] md:rounded-[28px]",
+          "talk-panel relative flex w-full flex-col overflow-hidden rounded-t-[28px] border border-line-strong bg-[linear-gradient(180deg,var(--color-raised)_0%,var(--color-charcoal)_100%)] shadow-[0_-20px_80px_rgb(0_0_0/0.8)] outline-none md:max-w-[440px] md:rounded-[28px]",
           view === "chat" ? "h-[88dvh] md:h-[640px]" : "max-h-[88dvh]",
         )}
       >
@@ -260,7 +260,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
           ) : null}
           <span aria-hidden="true" className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f5f5f5,#9a9a9a)] font-display text-[17px] text-[#0a0a0a]">
             {first.charAt(0).toUpperCase()}
-            <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[#151515] bg-[#e6e6e6] shadow-[0_0_8px_rgb(255_255_255/0.7)]" />
+            <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-surface bg-[#e6e6e6] shadow-[0_0_8px_rgb(255_255_255/0.7)]" />
           </span>
           <div className="min-w-0 flex-1">
             <p id="talk-title" className="truncate text-[15px] font-semibold text-fg">
@@ -308,7 +308,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
               />
             </label>
             {error && (
-              <p role="alert" className="text-[13px] text-[#ff8b8f]">
+              <p role="alert" className="text-[13px] text-danger-fg">
                 {error}
               </p>
             )}
@@ -349,7 +349,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
               ))}
             </div>
             {error && (
-              <p role="alert" className="px-5 pb-2 text-[13px] text-[#ff8b8f]">
+              <p role="alert" className="px-5 pb-2 text-[13px] text-danger-fg">
                 {error}
               </p>
             )}
@@ -364,7 +364,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
                   rows={1}
                   maxLength={2000}
                   placeholder="Write a message"
-                  className="field-sizing-content block max-h-36 min-h-12 w-full resize-none rounded-3xl border border-line-strong bg-[#141414] px-4 py-3 text-[16px] leading-6 text-fg outline-none placeholder:text-fg-3 focus:border-white/35"
+                  className="field-sizing-content block max-h-36 min-h-12 w-full resize-none rounded-3xl border border-line-strong bg-raised px-4 py-3 text-[16px] leading-6 text-fg outline-none placeholder:text-fg-3 focus:border-white/35"
                 />
               </label>
               <button type="submit" disabled={!draft.trim()} aria-label="Send" className="metal inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-40">
@@ -399,7 +399,7 @@ function Option({
 }) {
   const inner = (
     <>
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line-strong bg-[linear-gradient(180deg,#262626,#121212)] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors group-hover:bg-[linear-gradient(180deg,#f5f5f5,#b5b5b5)] group-hover:text-[#0a0a0a]">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line-strong bg-[linear-gradient(180deg,var(--color-raised-2),var(--color-surface))] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors group-hover:bg-[linear-gradient(180deg,#f5f5f5,#b5b5b5)] group-hover:text-[#0a0a0a]">
         {icon}
       </span>
       <span className="min-w-0 flex-1 text-left">
@@ -436,7 +436,7 @@ function Bubble({ mine, pending, time, children }: { mine: boolean; pending?: bo
           "whitespace-pre-wrap break-words rounded-[20px] px-4 py-2.5 text-[15px] leading-[1.45]",
           mine
             ? "rounded-br-md bg-[linear-gradient(180deg,#f2f2f2,#c4c4c4)] text-[#0a0a0a]"
-            : "rounded-bl-md border border-line-strong bg-[#1c1c1c] text-fg",
+            : "rounded-bl-md border border-line-strong bg-raised-2 text-fg",
           pending && "opacity-60",
         )}
       >

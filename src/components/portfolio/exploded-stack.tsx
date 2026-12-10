@@ -63,7 +63,7 @@ export function ExplodedStack({ layers }: { layers: StackLayer[] }) {
                     className={`exploded-layer h-[150px] w-[220px] rounded-[18px] border md:h-[190px] md:w-[280px] ${
                       top
                         ? "border-white/40 bg-[linear-gradient(135deg,rgb(255_255_255/0.22),rgb(255_255_255/0.03))]"
-                        : "border-line-strong bg-[linear-gradient(135deg,#1c1d21,#111214)]"
+                        : "border-line-strong bg-[linear-gradient(135deg,var(--color-raised),var(--color-surface))]"
                     } shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)]`}
                     style={{ "--n": n } as CSSProperties}
                   >

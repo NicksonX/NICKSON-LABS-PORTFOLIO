@@ -84,7 +84,7 @@ export function ContactForm() {
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="flex items-start gap-3 rounded-control border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-[#ffb3b5] outline-none"
+          className="flex items-start gap-3 rounded-control border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger-fg outline-none"
         >
           <CircleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>{state.message}</span>

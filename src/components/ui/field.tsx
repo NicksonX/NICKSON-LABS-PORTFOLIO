@@ -29,7 +29,7 @@ export function Field({ id, label, hint, error, optional, children, className }:
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-label text-[#ff8b8f]">
+        <p id={`${id}-error`} className="text-label text-danger-fg">
           {error}
         </p>
       ) : hint ? (

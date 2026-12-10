@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { NavLinks } from "@/components/layout/nav-links";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 
@@ -21,6 +22,7 @@ export function SiteHeader({ brand }: { brand: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <ButtonLink href="/#talk" size="sm" className="rounded-full px-4">
             Let&apos;s talk
           </ButtonLink>

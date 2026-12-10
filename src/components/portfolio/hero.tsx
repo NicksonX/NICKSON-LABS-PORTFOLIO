@@ -39,7 +39,7 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[90vh] bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,#1c1c1c_0%,#0a0a0a_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[90vh] bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,var(--color-raised)_0%,var(--color-bg)_70%)]"
       />
 
       <Spotlight>

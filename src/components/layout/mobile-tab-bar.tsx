@@ -45,7 +45,7 @@ export function MobileTabBar({ initial }: { initial: string }) {
       <div aria-hidden="true" className="h-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden" />
       <nav
         aria-label="Sections"
-        className="no-print fixed inset-x-0 bottom-0 z-40 rounded-t-[22px] border-t border-line-strong bg-[#101010]/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_40px_rgb(0_0_0/0.6)] backdrop-blur-xl md:hidden"
+        className="no-print fixed inset-x-0 bottom-0 z-40 rounded-t-[22px] border-t border-line-strong bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_40px_rgb(0_0_0/0.6)] backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto grid max-w-md grid-cols-5 px-2">
           {TABS.map(({ label, id, href, Icon }) => {
@@ -71,7 +71,7 @@ export function MobileTabBar({ initial }: { initial: string }) {
                       aria-hidden="true"
                       className={cn(
                         "flex size-[26px] items-center justify-center rounded-full bg-[linear-gradient(180deg,#f5f5f5,#9a9a9a)] font-display text-[13px] leading-none text-[#0a0a0a] transition-shadow duration-200",
-                        on ? "shadow-[0_0_0_2px_#101010,0_0_0_3.5px_#e6e6e6]" : "opacity-80",
+                        on ? "shadow-[0_0_0_2px_var(--color-surface),0_0_0_3.5px_#e6e6e6]" : "opacity-80",
                       )}
                     >
                       {initial}

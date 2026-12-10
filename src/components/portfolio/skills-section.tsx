@@ -39,7 +39,7 @@ function Logo({ name }: { name: string }) {
 
 function Chip({ skill }: { skill: Skill }) {
   return (
-    <li className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,#1b1b1b,#0f0f0f)] px-5 py-3 text-[15px] text-fg-2">
+    <li className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,var(--color-raised),var(--color-charcoal))] px-5 py-3 text-[15px] text-fg-2">
       <Logo name={skill.name} />
       {skill.name}
     </li>
@@ -62,7 +62,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
           ))}
           {/* Second copy makes the loop seamless; hidden from screen readers */}
           {sorted.map((s) => (
-            <li key={`${s.id}-dup`} aria-hidden="true" className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,#1b1b1b,#0f0f0f)] px-5 py-3 text-[15px] text-fg-2">
+            <li key={`${s.id}-dup`} aria-hidden="true" className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,var(--color-raised),var(--color-charcoal))] px-5 py-3 text-[15px] text-fg-2">
               <Logo name={s.name} />
               {s.name}
             </li>

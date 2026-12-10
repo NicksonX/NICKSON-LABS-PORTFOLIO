@@ -14,11 +14,11 @@ function Channel({ href, icon, title, detail, external }: { href: string; icon: 
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="group relative flex h-full flex-col justify-between gap-10 overflow-hidden rounded-[24px] border border-line-strong bg-[linear-gradient(160deg,#1a1a1a_0%,#0e0e0e_100%)] p-6 transition-[border-color,transform] duration-500 ease-soft hover:-translate-y-1 hover:border-white/30 md:p-7"
+        className="group relative flex h-full flex-col justify-between gap-10 overflow-hidden rounded-[24px] border border-line-strong bg-[linear-gradient(160deg,var(--color-raised)_0%,var(--color-charcoal)_100%)] p-6 transition-[border-color,transform] duration-500 ease-soft hover:-translate-y-1 hover:border-white/30 md:p-7"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/35 to-transparent" />
         <div className="flex items-start justify-between">
-          <span className="flex size-14 items-center justify-center rounded-2xl border border-line-strong bg-[linear-gradient(180deg,#262626,#121212)] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors duration-300 group-hover:bg-[linear-gradient(180deg,#f5f5f5,#b5b5b5)] group-hover:text-[#0a0a0a]">
+          <span className="flex size-14 items-center justify-center rounded-2xl border border-line-strong bg-[linear-gradient(180deg,var(--color-raised-2),var(--color-surface))] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors duration-300 group-hover:bg-[linear-gradient(180deg,#f5f5f5,#b5b5b5)] group-hover:text-[#0a0a0a]">
             {icon}
           </span>
           <ArrowUpRight className="size-5 text-fg-3 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" strokeWidth={1.5} aria-hidden="true" />

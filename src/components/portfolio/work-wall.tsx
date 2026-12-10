@@ -45,7 +45,7 @@ export function WorkWall({ projects }: { projects: Project[] }) {
                     key={`${copy}-${r}`}
                     href={`/projects/${t.slug}`}
                     tabIndex={copy === 1 ? -1 : undefined}
-                    className="wall-tile group relative block aspect-[16/10] overflow-hidden rounded-[14px] border border-white/10 bg-[#141414]"
+                    className="wall-tile group relative block aspect-[16/10] overflow-hidden rounded-[14px] border border-white/10 bg-raised"
                   >
                     <SmartImage src={t.src} alt={copy === 1 ? "" : t.alt} fill sizes="380px" loading="eager" className="object-cover object-top" />
                     <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pb-3 pt-8 font-mono text-[11px] uppercase tracking-[0.12em] text-white/0 transition-colors duration-300 group-hover:text-white">
@@ -59,7 +59,7 @@ export function WorkWall({ projects }: { projects: Project[] }) {
         ))}
       </div>
       {/* Fade the wall into the page on every side */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,transparent_35%,#0a0a0a_100%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,transparent_35%,var(--color-bg)_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-bg to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-bg to-transparent" />
     </div>

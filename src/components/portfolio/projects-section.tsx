@@ -19,7 +19,7 @@ function StackCard({ project, index, total }: { project: Project; index: number;
 
   return (
     <li className="stack-card md:h-[78vh] md:max-h-[760px] md:min-h-[560px]" style={{ "--i": index } as CSSProperties}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line-strong bg-[linear-gradient(160deg,#1a1a1a_0%,#0e0e0e_55%,#141414_100%)] shadow-[0_-30px_60px_-30px_rgb(0_0_0/0.9)] md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:rounded-[32px]">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line-strong bg-[linear-gradient(160deg,var(--color-raised)_0%,var(--color-charcoal)_55%,var(--color-surface)_100%)] shadow-[0_-30px_60px_-30px_rgb(0_0_0/0.9)] md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:rounded-[32px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/35 to-transparent" />
 
         {/* Text */}
