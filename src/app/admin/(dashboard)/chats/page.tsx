@@ -57,7 +57,9 @@ export default async function ChatsPage({ searchParams }: { searchParams: Promis
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-4">
-                      <span className={cn("truncate text-sm", unread ? "font-semibold text-fg" : "text-fg-2")}>{t.name}</span>
+                      <span className={cn("truncate text-sm", unread ? "font-semibold text-fg" : "text-fg-2")}>
+                        {t.name} {t.email && <span className="font-normal text-fg-3">· {t.email}</span>}
+                      </span>
                       <span className="shrink-0 font-mono text-[11px] text-fg-3">{formatDateTime(t.lastMessageAt ?? t.createdAt)}</span>
                     </span>
                     <span className={cn("block truncate text-sm", unread ? "text-fg" : "text-fg-3")}>{t.lastPreview ?? "Started a chat, no message yet"}</span>

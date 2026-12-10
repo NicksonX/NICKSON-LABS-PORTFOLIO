@@ -19,6 +19,7 @@ export function ChatThreadView({ thread, initial }: { thread: ChatThread; initia
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const lastId = useRef(initial.at(-1)?.id ?? 0);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -56,6 +57,7 @@ export function ChatThreadView({ thread, initial }: { thread: ChatThread; initia
     const res = await replyChat(thread.id, text);
     setBusy(false);
     if (!res?.ok) return setError(res?.message ?? "Reply not sent.");
+    setNote(res.message ?? null);
     setDraft("");
     await pull();
   }
@@ -78,7 +80,16 @@ export function ChatThreadView({ thread, initial }: { thread: ChatThread; initia
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[15px] font-semibold text-fg">{thread.name}</h1>
-          <p className="text-[12px] text-fg-3">Started {new Date(thread.createdAt).toLocaleString()}</p>
+          <p className="truncate text-[12px] text-fg-3">
+            {thread.email ? (
+              <a href={`mailto:${thread.email}`} className="hover:text-fg">
+                {thread.email}
+              </a>
+            ) : (
+              "No email"
+            )}{" "}
+            · started {new Date(thread.createdAt).toLocaleString()}
+          </p>
         </div>
         <button
           type="button"
@@ -123,6 +134,11 @@ export function ChatThreadView({ thread, initial }: { thread: ChatThread; initia
         })}
       </div>
 
+      {note && !error && (
+        <p role="status" className="px-4 pb-2 text-[12px] text-fg-3">
+          {note}
+        </p>
+      )}
       {error && (
         <p role="alert" className="px-4 pb-2 text-[13px] text-[#ff8b8f]">
           {error}

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUp, LoaderCircle, Mail, MessageCircle, Phon
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
-import { fetchChat, hasChat, leaveChat, sendChat, startChat } from "@/lib/actions/chat";
+import { chatMe, fetchChat, leaveChat, sendChat, startChat } from "@/lib/actions/chat";
 import { telHref, whatsappHref } from "@/lib/contact-links";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "@/types/content";
@@ -12,7 +12,7 @@ import type { ChatMessage } from "@/types/content";
 type View = "name" | "pick" | "chat";
 type Pending = ChatMessage & { pending?: boolean };
 
-const NAME_KEY = "nl_chat_name";
+const SEEN_KEY = "nl_chat_seen"; // newest reply this browser has seen
 const POLL_MS = 2500;
 // Read before hydration: the router can drop an unknown hash by the time effects run
 const OPEN_ON_LOAD = typeof window !== "undefined" && window.location.hash === "#talk";
@@ -26,6 +26,8 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("name");
   const [name, setName] = useState("");
+  const [mail, setMail] = useState("");
+  const [unseen, setUnseen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [messages, setMessages] = useState<Pending[]>([]);
@@ -43,13 +45,31 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     lastFocus.current = document.activeElement as HTMLElement | null;
     setOpen(true);
     setError(null);
-    const saved = localStorage.getItem(NAME_KEY) ?? "";
-    if (saved && (await hasChat())) {
-      setName(saved);
-      setView("pick");
+    // A browser that already chatted goes straight back to its chat
+    const me = await chatMe();
+    if (me) {
+      setName(me.name);
+      setMail(me.email ?? "");
+      setView("chat");
     } else {
       setView("name");
     }
+  }, []);
+
+  // On any page load: if I've replied since this browser last looked, say so
+  useEffect(() => {
+    let alive = true;
+    void chatMe().then((me) => {
+      if (!alive || !me || me.lastAdminId === 0) return;
+      const seen = Number(localStorage.getItem(SEEN_KEY) ?? 0);
+      if (me.lastAdminId > seen) {
+        setName(me.name);
+        setUnseen(true);
+      }
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const close = useCallback(() => {
@@ -71,9 +91,14 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     };
     // Capture phase, so it runs before next/link and stops its navigation
     document.addEventListener("click", onClick, true);
+    const onHash = () => {
+      if (location.hash === "#talk") void show();
+    };
+    window.addEventListener("hashchange", onHash);
     const initial = OPEN_ON_LOAD || location.hash === "#talk" ? window.setTimeout(() => void show(), 0) : 0;
     return () => {
       document.removeEventListener("click", onClick, true);
+      window.removeEventListener("hashchange", onHash);
       window.clearTimeout(initial);
     };
   }, [show]);
@@ -100,7 +125,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
 
   const reset = useCallback(async () => {
     await leaveChat();
-    localStorage.removeItem(NAME_KEY);
+    localStorage.removeItem(SEEN_KEY);
     lastId.current = 0;
     setMessages([]);
     setView("name");
@@ -114,6 +139,12 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     }
     if (res.data.length === 0) return;
     lastId.current = res.data[res.data.length - 1].id;
+    // Everything on screen now counts as seen
+    const newestAdmin = [...res.data].reverse().find((m) => m.sender === "admin");
+    if (newestAdmin && newestAdmin.id > Number(localStorage.getItem(SEEN_KEY) ?? 0)) {
+      localStorage.setItem(SEEN_KEY, String(newestAdmin.id));
+    }
+    setUnseen(false);
     setMessages((prev) => {
       const known = new Set(prev.filter((m) => !m.pending).map((m) => m.id));
       const fresh = res.data.filter((m) => !known.has(m.id));
@@ -142,12 +173,12 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     e.preventDefault();
     const clean = name.trim();
     if (!clean) return setError("Please enter your name.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.trim())) return setError("Please enter a valid email, so I can tell you when I reply.");
     setBusy(true);
     setError(null);
-    const res = await startChat(clean);
+    const res = await startChat(clean, mail.trim());
     setBusy(false);
     if (!res.ok) return setError(res.message);
-    localStorage.setItem(NAME_KEY, clean);
     setName(clean);
     lastId.current = 0;
     setMessages([]);
@@ -182,7 +213,25 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     }
   }
 
-  if (!open) return null;
+  if (!open) {
+    if (!unseen) return null;
+    return (
+      <button
+        type="button"
+        onClick={() => void show()}
+        className="talk-bubble fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-[60] flex items-center gap-3 rounded-full border border-line-strong bg-[#141414]/95 py-2 pl-2 pr-4 text-left shadow-[0_20px_50px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:bottom-6 md:right-6"
+      >
+        <span aria-hidden="true" className="relative flex size-9 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f5f5f5,#9a9a9a)] font-display text-[15px] text-[#0a0a0a]">
+          {first.charAt(0).toUpperCase()}
+          <span className="live-dot absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-white" />
+        </span>
+        <span>
+          <span className="block text-[13px] font-semibold text-fg">{first} replied</span>
+          <span className="block text-[12px] text-fg-3">Tap to open your chat</span>
+        </span>
+      </button>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center md:items-center md:p-6">
@@ -217,7 +266,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
             <p id="talk-title" className="truncate text-[15px] font-semibold text-fg">
               {view === "chat" ? first : "Let's talk"}
             </p>
-            <p className="truncate text-[12px] text-fg-3">{view === "chat" ? "Usually replies within a few hours" : `Chat with ${first} at NICKSON LABS`}</p>
+            <p className="truncate text-[12px] text-fg-3">{view === "chat" ? (mail ? `I'll email ${mail} when I reply` : "Usually replies within a few hours") : `Chat with ${first} at NICKSON LABS`}</p>
           </div>
           <button type="button" onClick={close} aria-label="Close" className="-mr-2 inline-flex size-9 items-center justify-center rounded-full text-fg-2 hover:bg-white/5 hover:text-fg">
             <X className="size-5" strokeWidth={1.75} />
@@ -229,9 +278,9 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
           <form onSubmit={submitName} className="flex flex-col gap-5 border-t border-line px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 md:px-6 md:pb-6">
             <div>
               <h2 className="font-display text-[2.6rem] uppercase leading-[0.9]">
-                <span className="chrome">First, your name</span>
+                <span className="chrome">Say hi first</span>
               </h2>
-              <p className="mt-3 text-[15px] leading-6 text-fg-2">So I know who I&apos;m talking to. No sign-up, no email needed.</p>
+              <p className="mt-3 text-[15px] leading-6 text-fg-2">No sign-up. Your email is only used to tell you when I reply.</p>
             </div>
             <label className="flex flex-col gap-2">
               <span className="sr-only">Your name</span>
@@ -242,6 +291,19 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
                 maxLength={80}
                 autoComplete="name"
                 placeholder="Your name"
+                className="h-14 rounded-2xl border border-line-strong bg-black/40 px-4 text-[17px] text-fg outline-none transition-[border-color,box-shadow] placeholder:text-fg-3 focus:border-white/40 focus:shadow-[0_0_0_4px_rgb(255_255_255/0.06)]"
+              />
+            </label>
+            <label className="-mt-2 flex flex-col gap-2">
+              <span className="sr-only">Your email</span>
+              <input
+                type="email"
+                inputMode="email"
+                value={mail}
+                onChange={(e) => setMail(e.target.value)}
+                maxLength={254}
+                autoComplete="email"
+                placeholder="you@email.com"
                 className="h-14 rounded-2xl border border-line-strong bg-black/40 px-4 text-[17px] text-fg outline-none transition-[border-color,box-shadow] placeholder:text-fg-3 focus:border-white/40 focus:shadow-[0_0_0_4px_rgb(255_255_255/0.06)]"
               />
             </label>

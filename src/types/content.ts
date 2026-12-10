@@ -218,6 +218,7 @@ export interface ChatMessage {
 export interface ChatThread {
   id: string;
   name: string;
+  email: string | null;
   status: "open" | "archived";
   unreadAdmin: number;
   lastMessageAt: string | null;

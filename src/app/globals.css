@@ -677,3 +677,89 @@
 @keyframes nl-bubble {
   from { opacity: 0; transform: translateY(8px) scale(0.97); }
 }
+
+/* ---------------------------------------------------------------------------
+ * Hero showcase motion
+ * ------------------------------------------------------------------------- */
+
+/* Grey until you hover, like the rest of the page */
+.showcase .screen {
+  filter: grayscale(1);
+  transition: filter 700ms var(--ease-soft);
+  container-type: size;
+}
+.showcase:hover .screen {
+  filter: none;
+}
+
+/* Scroll-in parallax: the phone travels further than the browser */
+.showcase-desk {
+  transform: translateY(calc((1 - var(--sp, 1)) * 60px)) scale(calc(0.94 + var(--sp, 1) * 0.06));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.showcase-phone {
+  transform: translateY(calc((1 - var(--sp, 1)) * 180px)) rotate(calc((1 - var(--sp, 1)) * 6deg));
+  will-change: transform;
+}
+
+/* The screens play: scroll down the real page, hold, glide back up */
+@media (prefers-reduced-motion: no-preference) {
+  .reel {
+    animation: nl-reel 30s cubic-bezier(0.65, 0, 0.35, 1) 1.5s infinite;
+  }
+  .reel-phone {
+    animation-duration: 24s;
+    animation-delay: 3s;
+  }
+  .showcase:hover .reel {
+    animation-play-state: paused;
+  }
+}
+@keyframes nl-reel {
+  0%, 8% { transform: translateY(0); }
+  46%, 56% { transform: translateY(calc(-100% + 100cqh)); }
+  92%, 100% { transform: translateY(0); }
+}
+
+/* A sheet of light passes over the glass now and then */
+.glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.13) 45%, rgb(255 255 255 / 0.03) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glare {
+    animation: nl-glare 9s var(--ease-soft) 2s infinite;
+  }
+  .glare-late {
+    animation-delay: 2.6s;
+  }
+}
+@keyframes nl-glare {
+  0% { background-position: 150% 0; }
+  22%, 100% { background-position: -60% 0; }
+}
+
+/* "Live now" pulse */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    animation: nl-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+@keyframes nl-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}

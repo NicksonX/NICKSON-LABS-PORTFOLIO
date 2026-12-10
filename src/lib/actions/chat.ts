@@ -27,6 +27,16 @@ async function session(): Promise<{ thread: string; tokenHash: string } | null> 
   return { thread, tokenHash: hash(token) };
 }
 
+async function setChatCookie(value: string) {
+  (await cookies()).set(COOKIE, value, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 90,
+  });
+}
+
 async function sameOrigin(): Promise<boolean> {
   const h = await headers();
   const origin = h.get("origin");
@@ -43,18 +53,35 @@ function friendly(message: string): { message: string; reset?: boolean } {
   if (message.includes("rate_limited")) return { message: "Slow down a little, then try again." };
   if (message.includes("no_session")) return { message: "That chat has ended. Start a new one.", reset: true };
   if (message.includes("invalid_name")) return { message: "Please enter your name." };
+  if (message.includes("invalid_email")) return { message: "Please enter a valid email." };
   if (message.includes("invalid_body")) return { message: "Messages can be up to 2,000 characters." };
   return { message: "Couldn't reach the server. Try again in a moment." };
 }
 
-/** Does this browser already have a chat? */
-export async function hasChat(): Promise<boolean> {
-  return (await session()) !== null;
+export interface ChatMe {
+  name: string;
+  email: string | null;
+  /** Newest reply from me, to show a "new reply" notice. */
+  lastAdminId: number;
 }
 
-export async function startChat(name: string): Promise<Result<null>> {
+/** This browser's chat, if it has one (cookie set when it started, or from an email link). */
+export async function chatMe(): Promise<ChatMe | null> {
+  const s = await session();
+  if (!s || !isSupabaseConfigured()) return null;
+  const { data, error } = await createPublicClient().rpc("chat_me", { p_thread: s.thread, p_token_hash: s.tokenHash });
+  const row = Array.isArray(data) ? (data[0] as { name: string; email: string | null; last_admin_id: number | null } | undefined) : undefined;
+  if (error || !row) return null;
+  return { name: row.name, email: row.email, lastAdminId: Number(row.last_admin_id ?? 0) };
+}
+
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+export async function startChat(name: string, email: string): Promise<Result<null>> {
   const clean = String(name ?? "").trim().slice(0, 80);
+  const mail = String(email ?? "").trim().toLowerCase().slice(0, 254);
   if (!clean) return { ok: false, message: "Please enter your name." };
+  if (!EMAIL.test(mail)) return { ok: false, message: "Please enter a valid email, so I can let you know when I reply." };
   if (!isSupabaseConfigured()) return { ok: false, message: "Chat isn't connected yet. Please use email for now." };
   if (!(await sameOrigin())) return { ok: false, message: "Chat can't be started from this page." };
 
@@ -66,6 +93,7 @@ export async function startChat(name: string): Promise<Result<null>> {
   const token = randomBytes(32).toString("base64url");
   const { data, error } = await createPublicClient().rpc("chat_start", {
     p_name: clean,
+    p_email: mail,
     p_token_hash: hash(token),
     p_ip_hash: ipHash,
   });
@@ -74,13 +102,7 @@ export async function startChat(name: string): Promise<Result<null>> {
     return { ok: false, ...friendly(error?.message ?? "") };
   }
 
-  (await cookies()).set(COOKIE, `${data}.${token}`, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 90,
-  });
+  await setChatCookie(`${data}.${token}`);
   return { ok: true, data: null };
 }
 

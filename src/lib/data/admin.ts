@@ -257,6 +257,7 @@ function mapThread(r: ChatRow): ChatThread {
   return {
     id: String(r.id),
     name: String(r.name ?? ""),
+    email: (r.email as string | null) ?? null,
     status: r.status === "archived" ? "archived" : "open",
     unreadAdmin: Number(r.unread_admin ?? 0),
     lastMessageAt: (r.last_message_at as string | null) ?? null,
@@ -286,7 +287,7 @@ export async function listChats(view: "open" | "archived"): Promise<{ threads: C
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("chat_threads")
-    .select("id, name, status, unread_admin, last_message_at, last_preview, created_at")
+    .select("id, name, email, status, unread_admin, last_message_at, last_preview, created_at")
     .eq("status", view)
     .order("last_message_at", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false })
@@ -297,7 +298,7 @@ export async function listChats(view: "open" | "archived"): Promise<{ threads: C
 export async function getChat(id: string): Promise<{ thread: ChatThread; messages: ChatMessage[] } | null> {
   const supabase = await createClient();
   const [t, m] = await Promise.all([
-    supabase.from("chat_threads").select("id, name, status, unread_admin, last_message_at, last_preview, created_at").eq("id", id).maybeSingle(),
+    supabase.from("chat_threads").select("id, name, email, status, unread_admin, last_message_at, last_preview, created_at").eq("id", id).maybeSingle(),
     supabase.from("chat_messages").select("id, sender, body, created_at").eq("thread_id", id).order("id").limit(500),
   ]);
   if (!t.data) return null;
