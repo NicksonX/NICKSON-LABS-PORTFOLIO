@@ -85,15 +85,15 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
       {/* Showreel panel: the live work, framed */}
       {desktop && (
         <div className="mx-auto mt-14 max-w-[1440px] px-3 pb-6 sm:px-6 md:mt-20">
-          <div className="relative overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_120%,#2a2a2a_0%,#111111_45%,#0b0b0b_100%)] px-5 pb-10 pt-10 sm:px-10 md:rounded-[36px] md:px-16 md:pb-16 md:pt-16">
+          <div className="relative overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_120%,#2a2a2a_0%,#111111_45%,#0b0b0b_100%)] px-4 pb-8 pt-8 sm:px-10 md:rounded-[36px] md:px-16 md:pb-14 md:pt-12">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent" />
-            <div className="mb-8 flex items-end justify-between gap-6 md:mb-12">
+            <div className="mb-6 flex items-end justify-between gap-6 md:mb-10">
               <p className="font-mono text-label text-fg-3">Live now</p>
               <p className="font-mono text-label text-fg-3">
                 {String(live.length).padStart(2, "0")} products shipped
               </p>
             </div>
-            <div className="mx-auto max-w-[900px]">
+            <div className="mx-auto max-w-[1080px]">
               <HeroShowcase desktop={desktop} phone={phone} />
             </div>
           </div>

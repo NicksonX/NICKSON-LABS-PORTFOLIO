@@ -39,21 +39,23 @@ export function HeroShowcase({ desktop, phone }: { desktop: Project; phone?: Pro
   };
 
   return (
-    <div className="frame-in group/show relative mx-auto w-full max-w-[900px] grayscale transition-[filter] duration-700 hover:grayscale-0" onPointerMove={onMove} onPointerLeave={onLeave}>
-      <div ref={ref} className="tilt relative pb-[12%] pr-[14%]">
+    <div className="frame-in group/show relative mx-auto w-full grayscale transition-[filter] duration-700 hover:grayscale-0" onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div ref={ref} className="tilt relative pr-[13%] md:pr-[15%]">
+        {/* Browser */}
         <Link
           href={`/projects/${desktop.slug}`}
-          className="tilt-depth block overflow-hidden rounded-[14px] border border-line-strong bg-raised shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]"
+          className="tilt-depth block overflow-hidden rounded-[12px] border border-line-strong bg-[#151515] shadow-[0_50px_100px_-40px_rgb(0_0_0/0.95)] md:rounded-[16px]"
           style={{ "--z": "0px" } as CSSProperties}
           aria-label={`${desktop.title} case study`}
         >
-          <div className="flex h-8 items-center gap-1.5 border-b border-line px-3">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
-            <span className="size-2.5 rounded-full bg-[#28c840]/80" />
-            <span className="ml-3 truncate rounded-md bg-bg/60 px-2.5 py-0.5 font-mono text-[11px] text-fg-3">
+          <div className="flex h-7 items-center gap-1.5 border-b border-line bg-[#1a1a1a] px-3 md:h-9 md:px-4">
+            <span className="size-2 rounded-full bg-white/20 md:size-2.5" />
+            <span className="size-2 rounded-full bg-white/20 md:size-2.5" />
+            <span className="size-2 rounded-full bg-white/20 md:size-2.5" />
+            <span className="mx-auto w-1/2 max-w-[260px] truncate rounded-md bg-black/50 px-3 py-0.5 text-center font-mono text-[10px] text-fg-3 md:text-[11px]">
               {displayHost(desktop.liveUrl) || desktop.title}
             </span>
+            <span className="w-[42px]" aria-hidden="true" />
           </div>
           {desktop.thumbnailUrl && (
             <div className="relative aspect-[16/10]">
@@ -62,23 +64,40 @@ export function HeroShowcase({ desktop, phone }: { desktop: Project; phone?: Pro
                 alt={desktop.thumbnailAlt ?? ""}
                 fill
                 priority
-                sizes="(min-width: 1024px) 540px, 90vw"
+                sizes="(min-width: 1024px) 900px, 90vw"
                 className="object-cover object-top"
               />
             </div>
           )}
         </Link>
 
+        {/* Phone: small, overlapping only the browser's right edge */}
         {phoneSrc && phone && (
           <Link
             href={`/projects/${phone.slug}`}
-            className="tilt-depth absolute bottom-0 right-0 w-[34%] overflow-hidden rounded-[22px] border-[5px] border-[#1d1e21] bg-black shadow-[0_30px_60px_-20px_rgb(0_0_0/0.95)]"
-            style={{ "--z": "70px" } as CSSProperties}
+            className="tilt-depth absolute right-0 top-[16%] w-[24%] md:w-[23%]"
+            style={{ "--z": "40px" } as CSSProperties}
             aria-label={`${phone.title} case study`}
           >
-            <div className="relative aspect-[390/844]">
-              <SmartImage src={phoneSrc} alt="" fill sizes="200px" className="object-cover object-top" />
+            <div className="rounded-[18px] bg-[linear-gradient(160deg,#3a3a3a,#111_40%,#2a2a2a)] p-[3px] shadow-[0_40px_70px_-20px_rgb(0_0_0/0.95)] md:rounded-[30px] md:p-[5px]">
+              <div className="relative overflow-hidden rounded-[15px] bg-black md:rounded-[25px]">
+                <div className="relative aspect-[9/19]">
+                  <SmartImage src={phoneSrc} alt="" fill sizes="(min-width: 1024px) 240px, 24vw" className="object-cover object-top" />
+                </div>
+              </div>
             </div>
+          </Link>
+        )}
+      </div>
+
+      {/* Captions */}
+      <div className="mt-6 flex items-center justify-between gap-4 font-mono text-[11px] text-fg-3 md:mt-8 md:text-label">
+        <Link href={`/projects/${desktop.slug}`} className="hover:text-fg">
+          {desktop.title} <span className="text-steel">/ {displayHost(desktop.liveUrl)}</span>
+        </Link>
+        {phone && (
+          <Link href={`/projects/${phone.slug}`} className="text-right hover:text-fg">
+            {phone.title} <span className="text-steel">/ mobile</span>
           </Link>
         )}
       </div>

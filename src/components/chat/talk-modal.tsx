@@ -14,6 +14,8 @@ type Pending = ChatMessage & { pending?: boolean };
 
 const NAME_KEY = "nl_chat_name";
 const POLL_MS = 2500;
+// Read before hydration: the router can drop an unknown hash by the time effects run
+const OPEN_ON_LOAD = typeof window !== "undefined" && window.location.hash === "#talk";
 
 /**
  * "Let's talk": any link to #talk opens this. The visitor gives a name (saved
@@ -69,7 +71,7 @@ export function TalkModal({ owner, phone, email }: { owner: string; phone: strin
     };
     // Capture phase, so it runs before next/link and stops its navigation
     document.addEventListener("click", onClick, true);
-    const initial = location.hash === "#talk" ? window.setTimeout(() => void show(), 0) : 0;
+    const initial = OPEN_ON_LOAD || location.hash === "#talk" ? window.setTimeout(() => void show(), 0) : 0;
     return () => {
       document.removeEventListener("click", onClick, true);
       window.clearTimeout(initial);
