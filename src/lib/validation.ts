@@ -211,6 +211,9 @@ export const profileSchema = z.object({
   location: optionalText("Location", 120),
   primary_email: email("Primary email"),
   secondary_email: optionalEmail("Secondary email"),
+  phone: optionalText("Phone", 24).refine((v) => v === null || /^\+?[0-9 ()-]{7,24}$/.test(v), {
+    message: "Use digits only, with the country code, like +234 801 234 5678",
+  }),
 });
 
 export const availabilitySchema = z.object({

@@ -1,17 +1,13 @@
 import type { SkillCategory } from "@/types/content";
 
-/**
- * Primary navigation, in the order the sections appear on the home page.
- * The logo links home. `dock` marks the five shown in the phone dock.
- */
+/** Primary navigation. Items point at sections on the home page. */
 export const NAV_ITEMS = [
-  { label: "About", href: "/#about", dock: true },
-  { label: "Services", href: "/#services", dock: true },
-  { label: "Process", href: "/#process", dock: false },
-  { label: "Projects", href: "/#projects", dock: true },
-  { label: "Experience", href: "/#experience", dock: true },
-  { label: "Skills", href: "/#skills", dock: false },
-  { label: "Contact", href: "/#contact", dock: true },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
+  { label: "GitHub", href: "/#github" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const SKILL_CATEGORIES: { value: SkillCategory; label: string; description: string }[] = [

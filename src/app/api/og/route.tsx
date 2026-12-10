@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const project = slug ? await getPublishedProjectBySlug(slug) : null;
 
   const eyebrow = project ? (project.category ?? "Project") : profile.brandName;
-  const title = project ? project.title : profile.headline;
+  const title = project ? project.title : profile.headline.replace(/\*/g, "");
   const footer = project ? `${profile.name} · ${profile.brandName}` : `${profile.name} · ${splitTitle(profile.title)[0] ?? ""}`;
 
   return new ImageResponse(

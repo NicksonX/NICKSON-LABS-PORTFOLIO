@@ -31,8 +31,8 @@ export const SERVICE_ICONS: Record<ServiceIconKey, { icon: LucideIcon; label: st
   smartphone: { icon: Smartphone, label: "Phone" },
 };
 
-export function ServiceIcon({ name, className, strokeWidth = 1.5 }: { name: string; className?: string; strokeWidth?: number }) {
+export function ServiceIcon({ name, className }: { name: string; className?: string }) {
   const entry = SERVICE_ICONS[name as ServiceIconKey] ?? SERVICE_ICONS.layers;
   const Icon = entry.icon;
-  return <Icon className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+  return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
 }

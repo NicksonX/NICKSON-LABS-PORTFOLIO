@@ -1,34 +1,25 @@
 import { Section, SectionHeading } from "@/components/portfolio/section";
 import type { Principle } from "@/types/content";
 
-/**
- * Delivery process, in order, laid out as a rail: each step hangs from a
- * hairline with its number on it. Steps come from the CMS (Profile ->
- * Process), so the wording is editable without a deploy.
- */
+/** Delivery process, in order. Steps come from the CMS (Profile -> Process). */
 export function ProcessSection({ steps }: { steps: Principle[] }) {
   if (steps.length === 0) return null;
 
   return (
-    <Section id="process" labelledBy="process-title" className="pt-0 md:pt-0">
-      <SectionHeading
-        id="process-title"
-        eyebrow="Process"
-        title="How a project runs"
-        lead="Six steps, in the order they actually happen. The scope is agreed in step two, not discovered in step five."
-      />
+    <Section id="process" labelledBy="process-title" tone="charcoal">
+      <SectionHeading id="process-title" eyebrow="Process" title="From first call to launch." />
 
-      <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      <ol className="relative grid gap-8 md:grid-cols-4 md:gap-6" data-stagger>
+        <span aria-hidden="true" className="absolute left-[11px] top-3 h-[calc(100%-1.5rem)] w-px bg-line-strong md:left-0 md:top-[11px] md:h-px md:w-full" />
         {steps.map((step, i) => (
-          <li key={step.title} className="group flex flex-col">
-            <div className="flex items-center gap-4">
-              <span className="inline-flex h-8 min-w-12 items-center justify-center rounded-full border border-line-strong bg-surface px-3 font-mono text-eyebrow text-fg-2 tabular-nums transition-colors duration-300 group-hover:border-accent/60 group-hover:bg-raised group-hover:text-fg">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span aria-hidden="true" className="rule-draw h-px flex-1 bg-linear-to-r from-line-strong to-transparent" />
+          <li key={step.title} className="relative flex gap-5 md:flex-col md:gap-5">
+            <span className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border border-accent bg-surface font-mono text-[11px] text-accent">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="text-lg font-medium text-fg">{step.title}</h3>
+              {step.body && <p className="mt-2 text-[15px] leading-6 text-fg-2">{step.body}</p>}
             </div>
-            <h3 className="mt-6 text-xl font-medium leading-7 tracking-[-0.015em] text-fg">{step.title}</h3>
-            {step.body && <p className="mt-3 max-w-[24rem] text-[15px] leading-6 text-fg-2">{step.body}</p>}
           </li>
         ))}
       </ol>

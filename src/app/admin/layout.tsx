@@ -6,14 +6,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/**
- * The CMS always renders in the dark theme, whatever a visitor chose on the
- * public site: this subtree re-declares the dark values.
- */
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
-  return (
-    <div data-theme="dark" className="min-h-dvh bg-bg text-fg">
-      {children}
-    </div>
-  );
+  return children;
 }

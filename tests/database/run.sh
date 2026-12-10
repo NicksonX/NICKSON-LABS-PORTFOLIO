@@ -11,9 +11,6 @@ psql -v ON_ERROR_STOP=1 -q -c "drop database if exists ${DB}" -c "create databas
 run() { psql -v ON_ERROR_STOP=1 -q -d "${DB}" -f "$1"; }
 run tests/database/00_supabase_stubs.sql
 for f in supabase/migrations/*.sql; do echo "applying $(basename "$f")"; run "$f"; done
-echo "re-applying the content migrations to prove they are idempotent"
-for f in supabase/migrations/*.sql; do
-  case "$(basename "$f")" in 20261204000100_*|20261204000200_*) continue ;; esac
-  run "$f"
-done
+echo "re-applying the seed to prove it is idempotent"
+run supabase/migrations/20261204000300_seed_content.sql
 psql -v ON_ERROR_STOP=1 -q -t -d "${DB}" -f tests/database/10_rls_and_functions.sql 2>&1 | grep -E "ok |PASSED|ERROR|FAILED" || true

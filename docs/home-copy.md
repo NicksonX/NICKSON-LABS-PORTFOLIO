@@ -28,7 +28,7 @@ project body 20,000, skill 60 + note 240, meta description 320, footer 280.
 | Primary email | `web3kelep@gmail.com` |
 | Secondary email | `nixonlabs@gmail.com` |
 | Location | *empty* — not supplied, so the contact section omits it |
-| Photograph alt text | `Illustrated portrait of Caleb in round yellow-tinted glasses and a black hoodie` |
+| Photograph alt text | `NICKSON LABS nameplate with an N monogram` |
 
 The professional title is pipe-separated because the hero renders the first
 segment as the role beside the name: **Caleb / Full-Stack Developer**.
@@ -386,7 +386,8 @@ site the moment it is real.
 6. **Completion dates.** The schema supports a completion date per project; none
    is known.
 7. **Real screenshots of the portfolio itself.** Capture after the first deploy.
-8. ~~**A portrait.**~~ Done: Caleb's illustrated portrait is in the profile slot.
+8. **A portrait.** The profile slot holds a nameplate graphic and the alt text
+   admits it.
 9. **Testimonials.** None, and none invented. The section stays hidden until a
    real one is published.
 10. **BUYBIZ numbers.** No customer count, revenue figure or rating appears on

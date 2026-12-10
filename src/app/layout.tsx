@@ -1,24 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Code, Fira_Sans } from "next/font/google";
+import { Anton, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { getSiteUrl } from "@/lib/env";
 import { getSiteContent } from "@/lib/data/public";
-import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
 
-const sans = Fira_Sans({
+const sans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-sans-family",
   display: "swap",
 });
 
-const mono = Fira_Code({
+const mono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono-family",
+  display: "swap",
+});
+
+const display = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display-family",
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic"],
+  variable: "--font-serif-family",
   display: "swap",
 });
 
@@ -60,20 +73,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: THEME_COLORS.dark,
-  // Both themes are supported; the active one is set by data-theme on <html>
-  colorScheme: "dark light",
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // data-theme is changed by the inline script before paint, hence the warning suppression
-    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Applies the saved light/dark choice before first paint (no flash) */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
-      <body className="min-h-dvh bg-bg font-sans text-fg antialiased">{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${serif.variable} ${display.variable}`}>
+      <body className="grain min-h-dvh bg-bg font-sans text-fg antialiased">{children}</body>
     </html>
   );
 }

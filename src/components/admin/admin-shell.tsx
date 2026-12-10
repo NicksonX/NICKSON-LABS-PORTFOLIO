@@ -1,24 +1,6 @@
 "use client";
 
-import {
-  Briefcase,
-  ExternalLink,
-  FileText,
-  FolderKanban,
-  GraduationCap,
-  Images,
-  Inbox,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Quote,
-  Settings,
-  User,
-  Wrench,
-  Cpu,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { Briefcase, Cpu, ExternalLink, FileText, FolderKanban, GraduationCap, Images, Inbox, LayoutDashboard, LogOut, Menu, MessagesSquare, Quote, Settings, User, Wrench, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -34,7 +16,7 @@ interface NavItem {
   count?: number;
 }
 
-function navGroups(unread: number): { label: string; items: NavItem[] }[] {
+function navGroups(unread: number, chats: number): { label: string; items: NavItem[] }[] {
   return [
     { label: "Workspace", items: [{ href: "/admin", label: "Overview", icon: LayoutDashboard }] },
     {
@@ -53,7 +35,10 @@ function navGroups(unread: number): { label: string; items: NavItem[] }[] {
     },
     {
       label: "Inbox",
-      items: [{ href: "/admin/messages", label: "Messages", icon: Inbox, count: unread }],
+      items: [
+        { href: "/admin/chats", label: "Live chats", icon: MessagesSquare, count: chats },
+        { href: "/admin/messages", label: "Messages", icon: Inbox, count: unread },
+      ],
     },
     { label: "Site", items: [{ href: "/admin/settings", label: "Settings", icon: Settings }] },
   ];
@@ -63,9 +48,9 @@ function isActive(pathname: string, href: string) {
   return href === "/admin" ? pathname === "/admin" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function Sidebar({ email, unread, onNavigate }: { email: string | null; unread: number; onNavigate?: () => void }) {
+function Sidebar({ email, unread, chats, onNavigate }: { email: string | null; unread: number; chats: number; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const groups = navGroups(unread);
+  const groups = navGroups(unread, chats);
 
   return (
     <div className="flex h-full flex-col">
@@ -144,7 +129,7 @@ function Sidebar({ email, unread, onNavigate }: { email: string | null; unread: 
   );
 }
 
-export function AdminShell({ email, unread, children }: { email: string | null; unread: number; children: ReactNode }) {
+export function AdminShell({ email, unread, chats = 0, children }: { email: string | null; unread: number; chats?: number; children: ReactNode }) {
   const pathname = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -160,7 +145,7 @@ export function AdminShell({ email, unread, children }: { email: string | null; 
     <div className="min-h-dvh bg-bg lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh border-r border-line bg-charcoal lg:block">
-        <Sidebar email={email} unread={unread} />
+        <Sidebar email={email} unread={unread} chats={chats} />
       </aside>
 
       {/* Mobile top bar and drawer */}
@@ -197,7 +182,7 @@ export function AdminShell({ email, unread, children }: { email: string | null; 
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
-          <Sidebar email={email} unread={unread} onNavigate={() => setOpenOn(null)} />
+          <Sidebar email={email} unread={unread} chats={chats} onNavigate={() => setOpenOn(null)} />
         </aside>
       </div>
 

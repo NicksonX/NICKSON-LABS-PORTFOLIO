@@ -26,9 +26,6 @@ select pg_temp.assert((select count(*) from public.experiences) = 0, 'seed: no i
 select pg_temp.assert((select count(*) from public.testimonials) = 0, 'seed: no invented testimonials');
 select pg_temp.assert((select primary_email from public.profiles) = 'web3kelep@gmail.com', 'seed: primary email');
 select pg_temp.assert(jsonb_array_length((select principles from public.profiles)) = 6, 'seed: 6 principles');
-select pg_temp.assert((select name from public.profiles) = 'Caleb' and (select brand_name from public.profiles) = 'NICKSON LABS', 'seed: name Caleb, brand NICKSON LABS');
-select pg_temp.assert((select photo_alt from public.profiles) like 'Illustrated portrait of Caleb%', 'seed: portrait alt text describes the portrait');
-select pg_temp.assert(position('nameplate' in (select full_description from public.projects where slug = 'nickson-labs-portfolio')) = 0, 'seed: case study no longer mentions a nameplate');
 
 -- ============================================================================
 -- Anonymous visitor

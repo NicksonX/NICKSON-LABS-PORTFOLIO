@@ -6,6 +6,8 @@ import { seedProfile, seedSettings } from "@/data/seed";
 import { createClient } from "@/lib/supabase/server";
 import type {
   ActivityEntry,
+  ChatMessage,
+  ChatThread,
   ContactMessage,
   CvDocument,
   Education,
@@ -243,4 +245,61 @@ export async function getMessage(id: string): Promise<ContactMessage | null> {
   const supabase = await createClient();
   const { data } = await supabase.from("contact_messages").select("*").eq("id", id).maybeSingle();
   return data ? mapMessage(data) : null;
+}
+
+// -----------------------------------------------------------------------------
+// Live chat
+// -----------------------------------------------------------------------------
+
+type ChatRow = Record<string, unknown>;
+
+function mapThread(r: ChatRow): ChatThread {
+  return {
+    id: String(r.id),
+    name: String(r.name ?? ""),
+    status: r.status === "archived" ? "archived" : "open",
+    unreadAdmin: Number(r.unread_admin ?? 0),
+    lastMessageAt: (r.last_message_at as string | null) ?? null,
+    lastPreview: (r.last_preview as string | null) ?? null,
+    createdAt: String(r.created_at ?? ""),
+  };
+}
+
+export function mapChatMessage(r: ChatRow): ChatMessage {
+  return {
+    id: Number(r.id),
+    sender: r.sender === "admin" ? "admin" : "visitor",
+    body: String(r.body ?? ""),
+    createdAt: String(r.created_at ?? ""),
+  };
+}
+
+/** Sum of unread visitor messages across open chats. 0 if the table is missing. */
+export const getChatUnreadCount = cache(async (): Promise<number> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("chat_threads").select("unread_admin").gt("unread_admin", 0);
+  if (error) return 0;
+  return (data ?? []).reduce((sum, r) => sum + Number(r.unread_admin ?? 0), 0);
+});
+
+export async function listChats(view: "open" | "archived"): Promise<{ threads: ChatThread[]; error: string | null }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("chat_threads")
+    .select("id, name, status, unread_admin, last_message_at, last_preview, created_at")
+    .eq("status", view)
+    .order("last_message_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(200);
+  return { threads: (data ?? []).map(mapThread), error: error ? error.message : null };
+}
+
+export async function getChat(id: string): Promise<{ thread: ChatThread; messages: ChatMessage[] } | null> {
+  const supabase = await createClient();
+  const [t, m] = await Promise.all([
+    supabase.from("chat_threads").select("id, name, status, unread_admin, last_message_at, last_preview, created_at").eq("id", id).maybeSingle(),
+    supabase.from("chat_messages").select("id, sender, body, created_at").eq("thread_id", id).order("id").limit(500),
+  ]);
+  if (!t.data) return null;
+  return { thread: mapThread(t.data), messages: (m.data ?? []).map(mapChatMessage) };
 }

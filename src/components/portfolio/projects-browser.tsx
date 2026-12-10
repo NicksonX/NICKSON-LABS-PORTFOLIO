@@ -18,7 +18,7 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
   return (
     <div>
       {categories.length > 1 && (
-        <div role="group" aria-label="Filter by category" className="mb-10 flex flex-wrap gap-2" data-reveal>
+        <div role="group" aria-label="Filter by category" className="mb-10 flex flex-wrap gap-2">
           {[null, ...categories].map((c) => {
             const selected = active === c;
             return (
@@ -28,14 +28,14 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                 aria-pressed={selected}
                 onClick={() => setActive(c)}
                 className={cn(
-                  "h-10 rounded-full border px-4 text-sm transition-colors duration-200 ease-soft",
+                  "h-9 rounded-control border px-3 text-sm transition-colors duration-150 ease-soft",
                   selected
-                    ? "border-fg bg-fg text-bg"
-                    : "border-line bg-surface text-fg-2 hover:border-line-strong hover:text-fg",
+                    ? "border-accent/60 bg-raised text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+                    : "border-line text-fg-2 hover:border-line-strong hover:text-fg",
                 )}
               >
                 {c ?? "All"}
-                <span className={cn("ml-2 font-mono text-eyebrow tabular-nums", selected ? "text-bg/60" : "text-fg-3")}>
+                <span className="ml-2 font-mono text-label text-fg-3 tabular-nums">
                   {c ? projects.filter((p) => p.category === c).length : projects.length}
                 </span>
               </button>
@@ -47,7 +47,7 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
       {shown.length === 0 ? (
         <p className="text-fg-2">No projects in this category yet.</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
           {shown.map((p, i) => (
             <ProjectCard key={p.id} project={p} priority={i < 2} />
           ))}

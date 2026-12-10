@@ -1,94 +1,91 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 
-import { CONTAINER } from "@/components/portfolio/section";
 import { SocialIcon } from "@/components/ui/brand-icons";
-import { buttonClasses } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { NAV_ITEMS } from "@/data/site";
-import { cn, safeHref } from "@/lib/utils";
+import { safeHref } from "@/lib/utils";
 import type { Profile, SiteSettings } from "@/types/content";
 
-/**
- * Closing frame: the brand line, direct routes, navigation, and the brand
- * name engraved across the bottom edge.
- */
 export function SiteFooter({ profile, settings }: { profile: Profile; settings: SiteSettings }) {
   const year = new Date().getFullYear();
+  const emails = [profile.primaryEmail, profile.secondaryEmail].filter((e): e is string => Boolean(e));
   const socials = settings.socialLinks
     .map((l) => ({ ...l, href: safeHref(l.url) }))
     .filter((l): l is typeof l & { href: string } => Boolean(l.href));
 
   return (
-    <footer className="no-print px-2 pb-2 pt-2 sm:px-2.5 sm:pb-2.5 sm:pt-2.5">
-      <div className="grain relative overflow-hidden rounded-[28px] border border-line bg-charcoal sm:rounded-shell">
-        <div className={cn(CONTAINER, "grid gap-14 pb-10 pt-16 md:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]")}>
-          <div className="flex flex-col gap-8" data-reveal>
-            <Logo brand={profile.brandName} />
-            {settings.footerText && (
-              <p className="max-w-[30rem] text-xl leading-8 tracking-[-0.01em] text-fg-2 md:text-2xl md:leading-9">{settings.footerText}</p>
-            )}
-            <div className="flex flex-wrap items-center gap-2">
-              <a href={`mailto:${profile.primaryEmail}`} className={buttonClasses("primary", "lg", "max-w-full", "pill")}>
-                <span className="truncate">{profile.primaryEmail}</span>
-                <ArrowUpRight aria-hidden="true" strokeWidth={1.75} className="transition-transform duration-200 ease-soft group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-              </a>
-              {profile.secondaryEmail && (
-                <a href={`mailto:${profile.secondaryEmail}`} className={buttonClasses("glass", "lg", "max-w-full", "pill")}>
-                  <span className="truncate">{profile.secondaryEmail}</span>
-                </a>
-              )}
+    <footer className="no-print border-t border-line bg-bg">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="flex flex-col gap-4">
+          <Logo brand={profile.brandName} />
+          {settings.footerText && <p className="max-w-sm text-sm leading-6 text-fg-3">{settings.footerText}</p>}
+          {socials.length > 0 && (
+            <ul className="mt-2 flex gap-2">
               {socials.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses("glass", "lg", undefined, "pill")}
-                >
-                  <SocialIcon label={link.label} url={link.href} className="size-4" />
-                  {link.label}
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-            {profile.location && <p className="text-sm text-fg-3">{profile.location}</p>}
-          </div>
-
-          <nav aria-label="Footer" className="lg:justify-self-end" data-reveal>
-            <h2 className="font-mono text-eyebrow uppercase text-fg-3">Navigate</h2>
-            <ul className="mt-6 grid grid-cols-2 gap-x-10 gap-y-3" data-stagger>
-              {[...NAV_ITEMS, { label: "Resume", href: "/resume" }].map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-block text-[15px] text-fg-2 transition-[color,transform] duration-300 ease-glide hover:translate-x-1 hover:text-fg motion-reduce:hover:translate-x-0"
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className="inline-flex size-10 items-center justify-center rounded-control border border-line text-fg-2 transition-colors duration-150 ease-soft hover:border-line-strong hover:text-fg"
                   >
-                    {item.label}
-                  </Link>
+                    <SocialIcon label={link.label} url={link.href} className="size-4" />
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
+          )}
         </div>
 
-        {/* The brand name engraved across the bottom, cropped by the frame */}
-        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-4">
-          <p className="wordmark-rise engraved whitespace-nowrap text-center text-[14.5vw] font-semibold leading-[0.8] tracking-[-0.05em] xl:text-[12.5rem]">
-            {profile.brandName}
-          </p>
-        </div>
+        <nav aria-label="Footer">
+          <h2 className="mb-4 text-sm text-fg-3">Navigate</h2>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-sm text-fg-2 transition-colors duration-150 ease-soft hover:text-fg">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/resume" className="text-sm text-fg-2 transition-colors duration-150 ease-soft hover:text-fg">
+                Resume
+              </Link>
+            </li>
+          </ul>
+        </nav>
 
-        <div className={cn(CONTAINER, "flex items-center justify-between gap-4 border-t border-line pb-24 pt-6 lg:pb-6")}>
-          <p className="font-mono text-eyebrow uppercase text-fg-3">
+        <div>
+          <h2 className="mb-4 text-sm text-fg-3">Email</h2>
+          <ul className="flex flex-col gap-2">
+            {emails.map((email) => (
+              <li key={email}>
+                <a
+                  href={`mailto:${email}`}
+                  className="break-all font-mono text-sm text-fg-2 transition-colors duration-150 ease-soft hover:text-fg"
+                >
+                  {email}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {profile.location && <p className="mt-6 text-sm leading-6 text-fg-3">{profile.location}</p>}
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-6 sm:px-8">
+          <p className="text-label text-fg-3">
             © {year} {profile.brandName}
           </p>
           <a
             href="#top"
-            className="group inline-flex items-center gap-2 rounded-full px-2 py-1 font-mono text-eyebrow uppercase text-fg-2 transition-colors duration-150 ease-soft hover:text-fg"
+            className="inline-flex items-center gap-2 rounded-control px-2 py-1 text-label text-fg-2 transition-colors duration-150 ease-soft hover:text-fg"
           >
             Back to top
-            <ArrowUp className="size-4 transition-transform duration-300 ease-glide group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowUp className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
       </div>

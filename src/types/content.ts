@@ -30,6 +30,8 @@ export interface Profile {
   availabilityNote: string | null;
   primaryEmail: string;
   secondaryEmail: string | null;
+  /** Used for the Call and WhatsApp buttons. */
+  phone: string | null;
   updatedAt: string | null;
 }
 
@@ -204,4 +206,21 @@ export interface SiteContent {
   education: Education[];
   testimonials: Testimonial[];
   cvUrl: string | null;
+}
+
+export interface ChatMessage {
+  id: number;
+  sender: "visitor" | "admin";
+  body: string;
+  createdAt: string;
+}
+
+export interface ChatThread {
+  id: string;
+  name: string;
+  status: "open" | "archived";
+  unreadAdmin: number;
+  lastMessageAt: string | null;
+  lastPreview: string | null;
+  createdAt: string;
 }

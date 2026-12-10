@@ -187,6 +187,9 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           <Field id="secondary_email" label="Secondary email" optional error={errors.secondary_email}>
             <Input id="secondary_email" type="email" defaultValue={profile.secondaryEmail ?? ""} error={errors.secondary_email} />
           </Field>
+          <Field id="phone" label="Phone and WhatsApp number" optional error={errors.phone}>
+            <Input id="phone" type="tel" inputMode="tel" placeholder="+234 801 234 5678" defaultValue={profile.phone ?? ""} error={errors.phone} />
+          </Field>
         </div>
         <SubmitBar pending={pending} state={state} label="Save profile" />
       </Panel>
@@ -198,7 +201,7 @@ export function AvailabilityForm({ profile }: { profile: Profile }) {
   const { state, pending, formAction, onSubmit, errors } = useActionForm(saveAvailability);
   return (
     <form action={formAction} onSubmit={onSubmit} noValidate>
-      <Panel title="Availability" description="The status chip in the lower corner of the hero.">
+      <Panel title="Availability" description="The status line at the top of the hero.">
         <div className="grid gap-5 md:grid-cols-2">
           <Field id="availability_status" label="Status" error={errors.availability_status}>
             <Select id="availability_status" defaultValue={profile.availabilityStatus}>

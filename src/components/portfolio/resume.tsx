@@ -17,7 +17,7 @@ export function Resume({ content }: { content: SiteContent }) {
     .filter((l): l is typeof l & { href: string } => Boolean(l.href));
 
   return (
-    <div className="resume mx-auto max-w-[820px] rounded-tile border border-line bg-surface p-6 text-fg sm:p-10 md:p-12 print:max-w-none print:border-0 print:bg-white print:p-0 print:text-black">
+    <div className="resume mx-auto max-w-[820px] rounded-panel border border-line bg-surface p-6 text-fg sm:p-10 print:max-w-none print:border-0 print:bg-white print:p-0 print:text-black">
       <header className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between print:border-black/20">
         <div>
           <h1 className="text-3xl font-medium">{profile.name}</h1>

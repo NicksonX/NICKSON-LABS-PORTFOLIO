@@ -201,7 +201,7 @@ src/
   components/
     layout/  portfolio/  admin/  ui/
   data/          seed content (fallback) and static labels
-  hooks/         useActionForm, useActiveSection
+  hooks/         useActionForm
   lib/
     actions/     Server Actions (every one checks admin rights on the server)
     data/        public and admin queries, row mappers
@@ -209,12 +209,12 @@ src/
     auth.ts env.ts storage.ts upload-client.ts validation.ts utils.ts
   proxy.ts       session refresh and /admin gate (Next.js 16 "proxy", formerly middleware)
   types/
-public/          images/profile.jpg (portrait), images/projects/ (screenshots), icons/, documents/
+public/          images/profile.jpg (placeholder), icons/, documents/
 supabase/migrations/   schema, security, seed
 scripts/create-admin.mjs
 tests/database/  migration and RLS tests that run on plain PostgreSQL
 legacy/nicksonworks-original/   the original site, untouched (not deployed)
-docs/            audit of the original site, design notes (DESIGN.md), verification notes
+docs/            audit of the original site and verification notes
 ```
 
 **Tailwind configuration:** Tailwind CSS v4 is configured in CSS, not in a
@@ -268,7 +268,7 @@ is exactly one published CV, media usage and replacement work, and more. See
 
 | Item | Status | How to replace |
 | --- | --- | --- |
-| Profile photograph | `public/images/profile.jpg` is Caleb's illustrated portrait. | Admin → Profile → Photograph (or overwrite the file) |
+| Profile photograph | `public/images/profile.jpg` is a neutral steel nameplate with an "N" monogram, not a person. The alt text says so. | Admin → Profile → Photograph (or overwrite the file) |
 | CV | None supplied. The site offers the printable web resume (`/resume`) until a PDF is published. | Admin → CV and documents, or drop `public/documents/nickson-cv.pdf` and rebuild |
 | Project screenshots | Supplied for BUYBIZ, Goodylicious Foods and Lo Ma's Empires, captured from the live sites and stored in `public/images/projects/`. The portfolio itself has no screenshot yet, because the site is not deployed. | Admin → Projects → Thumbnail and Screenshots |
 | Technologies and completion dates | Technologies filled in per project. Completion dates are still unknown and left empty. | Admin → Projects |

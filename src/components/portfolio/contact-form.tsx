@@ -31,7 +31,7 @@ export function ContactForm() {
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        className="shadow-float flex min-h-[420px] flex-col items-start justify-center gap-4 rounded-tile border border-line-strong bg-raised/80 p-8 outline-none md:p-10"
+        className="plate flex min-h-[420px] flex-col items-start justify-center gap-4 rounded-panel border border-line-strong p-8 outline-none"
       >
         <span className="metal inline-flex size-10 items-center justify-center rounded-full">
           <Check className="size-5" strokeWidth={1.75} aria-hidden="true" />
@@ -47,11 +47,7 @@ export function ContactForm() {
       action={formAction}
       onSubmit={onSubmit}
       noValidate
-      className={
-        "shadow-float relative flex flex-col gap-5 rounded-tile border border-line-strong bg-raised/80 p-6 backdrop-blur-md md:p-9 " +
-        // Public form inputs: taller and rounder than the CMS fields they share a component with
-        "[&_input]:h-12 [&_input]:rounded-[14px] [&_input]:bg-charcoal/80 [&_textarea]:rounded-[14px] [&_textarea]:bg-charcoal/80"
-      }
+      className="plate relative flex flex-col gap-5 rounded-panel border border-line-strong p-6 md:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Name" error={errors.name}>
@@ -88,7 +84,7 @@ export function ContactForm() {
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="flex items-start gap-3 rounded-control border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger-text outline-none"
+          className="flex items-start gap-3 rounded-control border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-[#ffb3b5] outline-none"
         >
           <CircleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>{state.message}</span>
@@ -97,7 +93,7 @@ export function ContactForm() {
 
       <div className="flex flex-col-reverse items-start gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-label text-fg-3">Saved privately. Only I can read it.</p>
-        <Button type="submit" size="lg" shape="pill" disabled={pending} className="w-full sm:w-auto">
+        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
           {pending ? (
             <LoaderCircle className="animate-spin motion-reduce:animate-none" strokeWidth={1.75} aria-hidden="true" />
           ) : (

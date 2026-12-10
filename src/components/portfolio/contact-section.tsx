@@ -1,130 +1,100 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { ContactForm } from "@/components/portfolio/contact-form";
-import { CONTAINER, Eyebrow, SplitWords } from "@/components/portfolio/section";
-import { SocialIcon } from "@/components/ui/brand-icons";
-import { cn, safeHref } from "@/lib/utils";
+import { Section } from "@/components/portfolio/section";
+import { SocialIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
+import { telHref, whatsappHref } from "@/lib/contact-links";
+import { safeHref } from "@/lib/utils";
 import type { Profile, SiteSettings } from "@/types/content";
 
-/**
- * Contact, in its own frame: the invitation and direct routes on the left,
- * the form on a raised card to the right. On /contact it opens the page, so
- * the title becomes the h1 and the frame clears the floating navigation.
- */
-export function ContactSection({
-  profile,
-  settings,
-  standalone = false,
-}: {
-  profile: Profile;
-  settings: SiteSettings;
-  standalone?: boolean;
-}) {
-  const emails = [
-    { label: "Primary email", address: profile.primaryEmail },
-    ...(profile.secondaryEmail ? [{ label: "Secondary email", address: profile.secondaryEmail }] : []),
-  ];
+/** A big channel card. Links to #talk open the chat modal. */
+function Channel({ href, icon, title, detail, external }: { href: string; icon: ReactNode; title: string; detail: string; external?: boolean }) {
+  return (
+    <li>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group relative flex h-full flex-col justify-between gap-10 overflow-hidden rounded-[24px] border border-line-strong bg-[linear-gradient(160deg,#1a1a1a_0%,#0e0e0e_100%)] p-6 transition-[border-color,transform] duration-500 ease-soft hover:-translate-y-1 hover:border-white/30 md:p-7"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/35 to-transparent" />
+        <div className="flex items-start justify-between">
+          <span className="flex size-14 items-center justify-center rounded-2xl border border-line-strong bg-[linear-gradient(180deg,#262626,#121212)] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors duration-300 group-hover:bg-[linear-gradient(180deg,#f5f5f5,#b5b5b5)] group-hover:text-[#0a0a0a]">
+            {icon}
+          </span>
+          <ArrowUpRight className="size-5 text-fg-3 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+        <div>
+          <p className="font-display text-[2.2rem] uppercase leading-none text-fg">{title}</p>
+          <p className="mt-2 text-[14px] text-fg-3">{detail}</p>
+        </div>
+      </a>
+    </li>
+  );
+}
+
+export function ContactSection({ profile, settings }: { profile: Profile; settings: SiteSettings }) {
+  const emails = [profile.primaryEmail, profile.secondaryEmail].filter((e): e is string => Boolean(e));
   const socials = settings.socialLinks
     .map((l) => ({ ...l, href: safeHref(l.url) }))
     .filter((l): l is typeof l & { href: string } => Boolean(l.href));
-  const Title = standalone ? "h1" : "h2";
+  const tel = telHref(profile.phone);
+  const wa = whatsappHref(profile.phone);
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className={cn("scroll-mt-4 px-2 sm:px-2.5", standalone ? "pt-2 sm:pt-2.5" : "pb-2 sm:pb-2.5")}
-    >
-      <div
-        className={cn(
-          "scene grain relative overflow-hidden rounded-[28px] border border-line pb-16 sm:rounded-shell md:pb-24",
-          standalone ? "shell-in pt-32 md:pt-40" : "pt-20 md:pt-28",
-        )}
-      >
-        <div aria-hidden="true" className="grid-paper pointer-events-none absolute inset-0 opacity-80" />
-        <div className={cn(CONTAINER, "grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16")}>
-          <div className="flex flex-col">
-            <div data-reveal>
-              <Eyebrow>Contact</Eyebrow>
-              <Title
-                id="contact-title"
-                className="mt-6 max-w-[14ch] pb-1 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-balance sm:text-[3.25rem] lg:text-section"
-              >
-                <SplitWords text="Have something that needs building?" />
-              </Title>
-              <p className="mt-6 max-w-[28rem] text-[17px] leading-7 text-fg-2 md:text-lg md:leading-8">
-                Freelance projects, full-time roles, or a second opinion on an architecture. Email is fastest; the form works too.
-              </p>
-            </div>
+    <Section id="contact" labelledBy="contact-title">
+      <p className="mb-6 flex items-center gap-3 font-mono text-label text-fg-3">
+        <span aria-hidden="true" className="h-px w-8 bg-linear-to-r from-white to-white/10" />
+        Contact
+      </p>
+      <h2 id="contact-title" className="font-display text-[22vw] uppercase leading-[0.82] md:text-[13vw] xl:text-[11.5rem]" data-reveal>
+        <a href="#talk" className="chrome glint inline-block transition-opacity hover:opacity-90" data-text="Let's talk">
+          Let&apos;s talk
+        </a>
+      </h2>
+      <p className="mb-12 mt-6 max-w-xl text-[17px] leading-7 text-fg-2 md:mb-16" data-reveal>
+        A new product, a rebuild, or a full-time role. Pick whatever is easiest for you.
+      </p>
 
-            <div className="mt-10 flex flex-col gap-6 lg:mt-auto lg:pt-12" data-stagger>
-              <ul className="flex flex-col gap-2">
-                {emails.map((e) => (
-                  <li key={e.address}>
-                    <a
-                      href={`mailto:${e.address}`}
-                      className="group flex items-center gap-4 rounded-full border border-line bg-charcoal/50 p-1.5 pr-5 backdrop-blur-md transition-[border-color,background-color] duration-300 ease-soft hover:border-line-strong hover:bg-raised/70"
-                    >
-                      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-raised-2 text-fg-2 transition-colors duration-200 ease-soft group-hover:text-fg">
-                        <Mail className="size-[18px]" strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                      <span className="flex min-w-0 flex-col">
-                        <span className="font-mono text-eyebrow uppercase text-fg-3">{e.label}</span>
-                        <span className="truncate text-[15px] text-fg-2 transition-colors duration-150 ease-soft group-hover:text-fg">
-                          {e.address}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="ml-auto size-4 shrink-0 text-steel transition-[color,transform] duration-200 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4" data-stagger>
+        <Channel href="#talk" icon={<MessageCircle className="size-6" strokeWidth={1.6} />} title="Chat here" detail="Leave your name and message me right on this site." />
+        {tel && <Channel href={tel} icon={<Phone className="size-6" strokeWidth={1.6} />} title="Call me" detail={profile.phone ?? ""} />}
+        {wa && <Channel href={wa} external icon={<WhatsAppIcon className="size-6" />} title="WhatsApp" detail="Send me a message on WhatsApp." />}
+        {!tel && <Channel href={`mailto:${profile.primaryEmail}`} icon={<Mail className="size-6" strokeWidth={1.6} />} title="Email" detail={profile.primaryEmail} />}
+      </ul>
 
-              {(profile.location || socials.length > 0) && (
-                <div className="flex flex-wrap items-center gap-2">
-                  {profile.location && (
-                    <p className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-2">
-                      <MapPin className="size-4" strokeWidth={1.5} aria-hidden="true" />
-                      {profile.location}
-                    </p>
-                  )}
-                  {socials.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-charcoal/40 px-4 text-sm text-fg-2 transition-colors duration-150 ease-soft hover:border-line-strong hover:text-fg"
-                    >
-                      <SocialIcon label={link.label} url={link.href} className="size-4" />
-                      {link.label}
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div data-reveal className="relative">
-            {settings.contactFormEnabled ? (
-              <ContactForm />
-            ) : (
-              <div className="rounded-tile border border-line-strong bg-raised/80 p-8 text-[15px] leading-7 text-fg-2 md:p-10">
-                The contact form is switched off for now. Email{" "}
-                <a className="text-fg underline decoration-line-strong underline-offset-4" href={`mailto:${profile.primaryEmail}`}>
-                  {profile.primaryEmail}
-                </a>{" "}
-                and I will reply there.
-              </div>
-            )}
-          </div>
+      <div className="mt-12 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between" data-reveal>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+          {emails.map((address) => (
+            <a key={address} href={`mailto:${address}`} className="group inline-flex items-center gap-2.5 font-mono text-[14px] text-fg-2 hover:text-fg">
+              <Mail className="size-4 text-fg-3 group-hover:text-fg" strokeWidth={1.5} aria-hidden="true" />
+              {address}
+            </a>
+          ))}
+          {profile.location && (
+            <p className="inline-flex items-center gap-2.5 text-[14px] text-fg-3">
+              <MapPin className="size-4" strokeWidth={1.5} aria-hidden="true" />
+              {profile.location}
+            </p>
+          )}
         </div>
+        {socials.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {socials.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-fg-2 transition-colors duration-150 ease-soft hover:border-white/30 hover:text-fg"
+                >
+                  <SocialIcon label={link.label} url={link.href} className="size-4" />
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </section>
+    </Section>
   );
 }

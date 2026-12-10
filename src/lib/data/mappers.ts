@@ -75,6 +75,7 @@ export function mapProfile(r: Row): Profile {
     availabilityNote: strOrNull(r.availability_note),
     primaryEmail: str(r.primary_email),
     secondaryEmail: strOrNull(r.secondary_email),
+    phone: strOrNull(r.phone),
     updatedAt: strOrNull(r.updated_at),
   };
 }

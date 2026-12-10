@@ -79,12 +79,13 @@ export const seedProfile: Profile = {
     },
   ],
   photoUrl: "/images/profile.jpg",
-  photoAlt: "Illustrated portrait of Caleb in round yellow-tinted glasses and a black hoodie",
+  photoAlt: "NICKSON LABS nameplate with an N monogram",
   location: null,
   availabilityStatus: "available",
   availabilityNote: "Remote roles and freelance projects",
   primaryEmail: "web3kelep@gmail.com",
   secondaryEmail: "nixonlabs@gmail.com",
+  phone: null,
   updatedAt: null,
 };
 

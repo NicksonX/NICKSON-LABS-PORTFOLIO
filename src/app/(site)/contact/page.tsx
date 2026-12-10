@@ -13,5 +13,9 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const { profile, settings } = await getSiteContent();
-  return <ContactSection profile={profile} settings={settings} standalone />;
+  return (
+    <div className="pt-4">
+      <ContactSection profile={profile} settings={settings} />
+    </div>
+  );
 }

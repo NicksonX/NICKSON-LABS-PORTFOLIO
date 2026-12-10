@@ -1,85 +1,73 @@
-import type { CSSProperties } from "react";
+/* eslint-disable @next/next/no-img-element -- small brand SVGs from the Simple Icons CDN, nothing to optimise */
+import { Braces } from "lucide-react";
 
 import { Section, SectionHeading } from "@/components/portfolio/section";
 import { SKILL_CATEGORIES } from "@/data/site";
 import type { Skill } from "@/types/content";
 
-/** One endless row of skill names. Decorative: the full list with notes follows. */
-function MarqueeRow({ names, reverse = false }: { names: string[]; reverse?: boolean }) {
-  // Repeat short lists so one copy is always wider than the screen
-  const copies = Math.max(2, Math.ceil(16 / Math.max(1, names.length)) * 2);
-  const track = Array.from({ length: copies }, () => names).flat();
+/**
+ * Simple Icons slug per skill name, all drawn in one silver so the strip stays
+ * monochrome. Unknown names get a code icon.
+ */
+const LOGOS: Record<string, [slug: string, color: string]> = {
+  typescript: ["typescript", "c4c4c4"],
+  javascript: ["javascript", "c4c4c4"],
+  python: ["python", "c4c4c4"],
+  "react.js": ["react", "c4c4c4"],
+  react: ["react", "c4c4c4"],
+  "next.js": ["nextdotjs", "c4c4c4"],
+  html5: ["html5", "c4c4c4"],
+  css3: ["css", "c4c4c4"],
+  css: ["css", "c4c4c4"],
+  "node.js": ["nodedotjs", "c4c4c4"],
+  "express.js": ["express", "c4c4c4"],
+  postgresql: ["postgresql", "c4c4c4"],
+  supabase: ["supabase", "c4c4c4"],
+  "tailwind css": ["tailwindcss", "c4c4c4"],
+  "drizzle orm": ["drizzle", "c4c4c4"],
+  git: ["git", "c4c4c4"],
+  vercel: ["vercel", "c4c4c4"],
+  vite: ["vite", "c4c4c4"],
+};
+
+function Logo({ name }: { name: string }) {
+  const logo = LOGOS[name.toLowerCase()];
+  if (!logo) return <Braces className="size-5 text-fg-2" strokeWidth={1.5} aria-hidden="true" />;
+  const [slug, color] = logo;
+  return <img src={`https://cdn.simpleicons.org/${slug}/${color}`} alt="" width={20} height={20} loading="lazy" className="size-5" />;
+}
+
+function Chip({ skill }: { skill: Skill }) {
   return (
-    <div className="marquee overflow-hidden py-1.5">
-      <ul
-        className="marquee-track gap-3"
-        data-direction={reverse ? "reverse" : undefined}
-        style={{ "--marquee-duration": `${Math.max(30, track.length * 2.4)}s` } as CSSProperties}
-      >
-        {track.map((name, i) => (
-          <li
-            key={`${name}-${i}`}
-            className="flex h-12 shrink-0 items-center gap-3 rounded-full border border-line bg-surface px-5 text-[15px] text-fg-2 transition-colors duration-300 hover:border-line-strong hover:text-fg"
-          >
-            <span className="size-1.5 shrink-0 rounded-[1px] bg-silver/60" />
-            {name}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <li className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,#1b1b1b,#0f0f0f)] px-5 py-3 text-[15px] text-fg-2">
+      <Logo name={skill.name} />
+      {skill.name}
+    </li>
   );
 }
 
 export function SkillsSection({ skills }: { skills: Skill[] }) {
-  const groups = SKILL_CATEGORIES.map((c) => ({
-    ...c,
-    items: skills.filter((s) => s.category === c.value).sort((a, b) => a.sortOrder - b.sortOrder),
-  })).filter((g) => g.items.length > 0);
-
-  if (groups.length === 0) return null;
-
-  const names = groups.flatMap((g) => g.items.map((s) => s.name));
-  const half = Math.ceil(names.length / 2);
+  if (skills.length === 0) return null;
+  const order = SKILL_CATEGORIES.map((c) => c.value);
+  const sorted = [...skills].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.sortOrder - b.sortOrder);
 
   return (
-    <Section id="skills" labelledBy="skills-title">
-      <SectionHeading
-        id="skills-title"
-        eyebrow="Technical expertise"
-        title="What each tool is for"
-        lead="Grouped by where it sits in the stack, with a line on what I actually use it for."
-      />
+    <Section id="skills" labelledBy="skills-title" className="[&>div]:py-16 md:[&>div]:py-20">
+      <SectionHeading id="skills-title" eyebrow="Stack" title="The tools I ship with." className="md:mb-10" />
 
-      {/* Full-bleed rows running in opposite directions */}
-      <div aria-hidden="true" className="-mx-5 flex flex-col gap-1 sm:-mx-8 lg:-mx-12" data-reveal>
-        <MarqueeRow names={names.slice(0, half)} />
-        <MarqueeRow names={names.slice(half).length > 0 ? names.slice(half) : names} reverse />
-      </div>
-
-      <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 md:mt-20" data-stagger>
-        {groups.map((group) => (
-          <article key={group.value}>
-            <span aria-hidden="true" className="rule-draw mb-5 block h-px bg-line-strong" />
-            <header className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-[17px] font-medium text-fg">{group.label}</h3>
-                <p className="mt-1 text-sm text-fg-3">{group.description}</p>
-              </div>
-              <span className="font-mono text-eyebrow text-fg-3 tabular-nums">{String(group.items.length).padStart(2, "0")}</span>
-            </header>
-            <ul className="mt-6 flex flex-col gap-4">
-              {group.items.map((skill) => (
-                <li key={skill.id} className="group flex flex-col gap-1">
-                  <span className="flex items-center gap-2.5 text-[15px] text-fg transition-transform duration-300 ease-glide group-hover:translate-x-1 motion-reduce:transition-none">
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-[1px] bg-silver/70 transition-colors duration-300 group-hover:bg-accent" />
-                    {skill.name}
-                  </span>
-                  {skill.note && <p className="pl-4 text-[13px] leading-5 text-fg-3">{skill.note}</p>}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+      <div className="marquee -mx-5 overflow-hidden sm:-mx-8" data-reveal>
+        <ul className="marquee-track py-1" aria-label="Skills">
+          {sorted.map((s) => (
+            <Chip key={s.id} skill={s} />
+          ))}
+          {/* Second copy makes the loop seamless; hidden from screen readers */}
+          {sorted.map((s) => (
+            <li key={`${s.id}-dup`} aria-hidden="true" className="flex shrink-0 items-center gap-2.5 rounded-full border border-line-strong bg-[linear-gradient(180deg,#1b1b1b,#0f0f0f)] px-5 py-3 text-[15px] text-fg-2">
+              <Logo name={s.name} />
+              {s.name}
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );
