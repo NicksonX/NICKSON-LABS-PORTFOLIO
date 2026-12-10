@@ -678,72 +678,6 @@
   from { opacity: 0; transform: translateY(8px) scale(0.97); }
 }
 
-/* ---------------------------------------------------------------------------
- * Hero showcase motion
- * ------------------------------------------------------------------------- */
-
-/* Grey until you hover, like the rest of the page */
-.showcase .screen {
-  filter: grayscale(1);
-  transition: filter 700ms var(--ease-soft);
-  container-type: size;
-}
-.showcase:hover .screen {
-  filter: none;
-}
-
-/* Scroll-in parallax: the phone travels further than the browser */
-.showcase-desk {
-  transform: translateY(calc((1 - var(--sp, 1)) * 60px)) scale(calc(0.94 + var(--sp, 1) * 0.06));
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-.showcase-phone {
-  transform: translateY(calc((1 - var(--sp, 1)) * 180px)) rotate(calc((1 - var(--sp, 1)) * 6deg));
-  will-change: transform;
-}
-
-/* The screens play: scroll down the real page, hold, glide back up */
-@media (prefers-reduced-motion: no-preference) {
-  .reel {
-    animation: nl-reel 30s cubic-bezier(0.65, 0, 0.35, 1) 1.5s infinite;
-  }
-  .reel-phone {
-    animation-duration: 24s;
-    animation-delay: 3s;
-  }
-  .showcase:hover .reel {
-    animation-play-state: paused;
-  }
-}
-@keyframes nl-reel {
-  0%, 8% { transform: translateY(0); }
-  46%, 56% { transform: translateY(calc(-100% + 100cqh)); }
-  92%, 100% { transform: translateY(0); }
-}
-
-/* A sheet of light passes over the glass now and then */
-.glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.13) 45%, rgb(255 255 255 / 0.03) 55%, transparent 70%);
-  background-size: 250% 100%;
-  background-position: 150% 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .glare {
-    animation: nl-glare 9s var(--ease-soft) 2s infinite;
-  }
-  .glare-late {
-    animation-delay: 2.6s;
-  }
-}
-@keyframes nl-glare {
-  0% { background-position: 150% 0; }
-  22%, 100% { background-position: -60% 0; }
-}
-
 /* "Live now" pulse */
 .live-dot {
   position: relative;
@@ -762,4 +696,56 @@
 }
 @keyframes nl-ping {
   75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Work wall: a tilted grid of project screens, columns drifting on a loop
+ * ------------------------------------------------------------------------- */
+.wall {
+  perspective: 1600px;
+}
+.wall-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, 380px);
+  gap: 20px;
+  transform: translate(-50%, -50%) rotateX(52deg) rotateZ(-38deg) scale(0.95);
+  transform-style: preserve-3d;
+}
+@media (max-width: 767px) {
+  .wall-plane {
+    grid-template-columns: repeat(4, 240px);
+    gap: 14px;
+    transform: translate(-50%, -50%) rotateX(52deg) rotateZ(-38deg) scale(0.9);
+  }
+}
+.wall-col {
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wall-col {
+    animation: nl-wall var(--dur, 40s) linear infinite;
+    animation-direction: var(--dir, normal);
+  }
+  .wall:hover .wall-col {
+    animation-play-state: paused;
+  }
+}
+@keyframes nl-wall {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.wall-tile {
+  filter: grayscale(1) brightness(0.8);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  transition: filter 500ms var(--ease-soft), transform 500ms var(--ease-soft), border-color 500ms var(--ease-soft);
+}
+.wall-tile:hover,
+.wall-tile:focus-visible {
+  filter: none;
+  transform: translateZ(40px) scale(1.04);
+  border-color: rgb(255 255 255 / 0.4);
 }

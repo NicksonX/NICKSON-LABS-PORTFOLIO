@@ -2,8 +2,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { Availability } from "@/components/portfolio/availability";
-import { HeroShowcase } from "@/components/portfolio/hero-showcase";
 import { Spotlight } from "@/components/portfolio/spotlight";
+import { WorkWall } from "@/components/portfolio/work-wall";
 import { ButtonLink } from "@/components/ui/button";
 import type { Profile, Project } from "@/types/content";
 
@@ -33,8 +33,6 @@ function Wordmark({ text }: { text: string }) {
 
 export function Hero({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const live = projects.filter((p) => p.liveUrl);
-  const desktop = live.find((p) => p.slug === "buybiz") ?? live[0];
-  const phone = live.find((p) => p.slug === "goodylicious-foods") ?? live[1];
   const headline = profile.headline.replace(/\*/g, "");
 
   return (
@@ -82,23 +80,17 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
         </div>
       </Spotlight>
 
-      {/* Showreel panel: the live work, framed */}
-      {desktop && (
-        <div className="mx-auto mt-14 max-w-[1440px] px-3 pb-6 sm:px-6 md:mt-20">
-          <div className="relative overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(ellipse_at_50%_120%,#2a2a2a_0%,#111111_45%,#0b0b0b_100%)] px-4 pb-8 pt-8 sm:px-10 md:rounded-[36px] md:px-16 md:pb-14 md:pt-12">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent" />
-            <div className="mb-6 flex items-end justify-between gap-6 md:mb-10">
-              <p className="flex items-center gap-2.5 font-mono text-label text-fg-2"><span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-white shadow-[0_0_8px_rgb(255_255_255/0.8)]" />Live now</p>
-              <p className="font-mono text-label text-fg-3">
-                {String(live.length).padStart(2, "0")} products shipped
-              </p>
-            </div>
-            <div className="mx-auto max-w-[1080px]">
-              <HeroShowcase desktop={desktop} phone={phone} />
-            </div>
-          </div>
+      {/* The work, as a tilted wall of live screens */}
+      <div className="relative mt-10 md:mt-14">
+        <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 px-5 sm:px-8">
+          <p className="flex items-center gap-2.5 font-mono text-label text-fg-2">
+            <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-white shadow-[0_0_8px_rgb(255_255_255/0.8)]" />
+            Live now
+          </p>
+          <p className="font-mono text-label text-fg-3">{String(live.length).padStart(2, "0")} products shipped</p>
         </div>
-      )}
+        <WorkWall projects={live} />
+      </div>
     </section>
   );
 }
